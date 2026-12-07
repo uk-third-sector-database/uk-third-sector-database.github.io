@@ -28,7 +28,7 @@ Others are already building on this data — here's where.
 
 | Name | Description | Guidance | Version | Download |
 |------|-------------|----------|---------|----------|
-| <a id="organisation-register" href="#organisation-register">TCSS Organisation Register</a> | A deduplicated list of all formally registered UK third and civil society sector organisations. Records are compiled from official registers of ten UK regulators, including the Charity Commission for England and Wales, Companies House, and Care Quality Commission. | <a href="/guidance/tcss-organisation-register-guidance.html" target="_blank">Guidance notes</a> | Jul 2026 | <a href="https://github.com/uk-third-sector-database/tso-database-builder/raw/refs/heads/main/tcss-spine-Jul2026.zip?download=" target="_blank" data-goatcounter-click="download-organisation-register">Download</a> |
+| <a id="organisation-register" href="#organisation-register">TCSS Organisation Register</a> | A deduplicated list of all formally registered UK third and civil society sector organisations. Records are compiled from official registers of ten UK regulators, including the Charity Commission for England and Wales, Companies House, and Care Quality Commission. | <a href="/guidance/tcss-organisation-register-guidance.html" target="_blank">Guidance notes</a> | Dec 2026 | <a href="https://github.com/uk-third-sector-database/tso-database-builder/raw/refs/heads/main/tcss-spine-Dec2026.zip?download=" target="_blank" data-goatcounter-click="download-organisation-register">Download</a> |
 | <a id="charity-financial-records" href="#charity-financial-records">Charity Financial Records</a> | Longitudinal financial data for registered charities, including income, expenditure and balance sheet items, mapped to the organisational register. | <a href="/guidance/tcss-charity-financial-records-guidance.html" target="_blank">Guidance notes</a> | Jul 2026 | <a href="https://github.com/uk-third-sector-database/tso-database-builder/raw/refs/heads/main/tcss-charity-finhist-Jul2026.zip?download=" target="_blank" data-goatcounter-click="download-charity-financial-records">Download</a> |
 | <a id="nonprofit-financial-records" href="#nonprofit-financial-records">Nonprofit Financial Records</a> | Financial data for Community Interest Companies and other nonprofit companies, extracted from accounts filed at Companies House. | <a href="/guidance/tcss-nonprofit-financial-records-guidance.html" target="_blank">Guidance notes</a> | Aug 2026 | <a href="https://github.com/uk-third-sector-database/tso-database-builder/raw/refs/heads/main/tcss-nonprofit-accounts-Aug2026.zip?download=" target="_blank" data-goatcounter-click="download-nonprofit-financial-records">Download</a> |
 | <a id="procurement-payments" href="#procurement-payments">TCSS Procurement Records (payments)</a> | Payment-level records of public spending with third sector and civil society organisations, drawn from central government, NHS and Contracts Finder open data. | <a href="/guidance/tcss-procurement-payments-guidance.html" target="_blank">Guidance notes</a> | Nov 2026 | <a href="https://github.com/uk-third-sector-database/tso-database-builder/raw/refs/heads/main/tcss-procurment-Aug2026.zip?download=" target="_blank" data-goatcounter-click="download-procurement-payments">Download</a> |
@@ -39,7 +39,7 @@ Others are already building on this data — here's where.
 
 </div>
 
-*Last edited: 17 September 2026. TCSS = Third and Civil Society Sectors.*
+*Last edited: 7 December 2026. TCSS = Third and Civil Society Sectors.*
 
 ## Disclaimer
 

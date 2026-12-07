@@ -900,8 +900,7 @@ body.high-contrast .figure-caption {
       <!-- Title Block -->
       <div id="header">
         <h1 class="title toc-ignore">UK Civil Society Organisation Register</h1>
-        <h3 class="subtitle toc-ignore">A Guide to the Dataset</h3>
-        <h4 class="date toc-ignore">October 2026</h4>
+        <h3 class="subtitle toc-ignore">A Guide to the Dataset &mdash; Version 1.4 (December 2026)</h3>
       </div>
 
       <!-- ============================================================
@@ -912,9 +911,9 @@ body.high-contrast .figure-caption {
       <div class="section level1">
         <h1>1. Overview</h1>
 
-        <p>This dataset is a deduplicated register of every formally registered civil society organisation in the United Kingdom. It was produced by the <a href="https://uk-third-sector-database.github.io/">UK Third and Civil Society Sector Database</a> (TCSS) project, which collects, processes, and links public administrative data on civil society organisations across the United Kingdom.</p>
+        <p>This dataset is a deduplicated register of civil society organisations that appear on ten UK public registers and lists. It was produced by the <a href="https://uk-third-sector-database.github.io/">UK Third and Civil Society Sector Database</a> (TCSS) project, which collects, processes, and links public administrative data on civil society organisations across the United Kingdom. Some Companies House records are deliberately not published (see <a href="#withheld-records">Section 4</a>).</p>
 
-        <p>The Organisation Register &mdash; referred to as the &ldquo;Data Spine&rdquo; &mdash; brings together records from ten UK regulatory bodies into a single dataset. Each organisation receives a unique identifier (UID) that enables records to be linked across data sources. A matching algorithm identifies organisations that appear in more than one register and links them under a single UID, producing a comprehensive, deduplicated picture of the sector.</p>
+        <p>The Organisation Register &mdash; referred to as the &ldquo;Data Spine&rdquo; &mdash; brings together records from ten registers or lists into a single dataset. Each organisation receives a unique identifier (UID) that enables records to be linked across data sources. A matching algorithm identifies organisations that appear in more than one register and links them under a single UID, producing a comprehensive, deduplicated picture of the sector.</p>
 
         <p>The register is distributed as a set of four CSV files that together describe the organisations, their cross-register links, and their industrial classifications. All data in the register are derived from openly available public sources.</p>
       </div>
@@ -934,10 +933,22 @@ body.high-contrast .figure-caption {
           <li>Normalising names, addresses, and dates into a common format</li>
           <li>Running a matching algorithm to identify duplicate records across registers</li>
           <li>Assigning a single UID to each unique organisation</li>
-          <li>Storing primary records in the spine file and alternative records in the supplementary file</li>
+          <li>Storing one main record for each organisation in the spine file, and the names, addresses and dates of its other records in the supplementary file</li>
         </ul>
 
-        <p>The result is the first comprehensive, deduplicated listing of UK civil society organisations available as open data. Further details of the construction methodology are available in the <a href="https://uk-third-sector-database.github.io/_posts/2024/001/blog-post-3/">Spine Builder documentation</a> and the project&rsquo;s <a href="https://github.com/uk-third-sector-database">GitHub repository</a>.</p>
+        <p>Each organisation has one <strong>main record</strong> (a row of the spine file); the other records linked to it are <strong>linked records</strong>. An organisation is described as <strong>removed</strong> when it has left its register, whether by dissolution (companies), removal (charities) or deregistration (societies).</p>
+
+        <p>The result is the first comprehensive, deduplicated listing of UK civil society organisations available as open data. Further details of the construction methodology are available in the <a href="https://uk-third-sector-database.github.io/_posts/2024/001/blog-post-3/">Spine Builder documentation</a><!-- CHECK LINK: https://uk-third-sector-database.github.io/_posts/2024/001/blog-post-3/ --> and the project&rsquo;s <a href="https://github.com/uk-third-sector-database">GitHub repository</a>.</p>
+
+        <div class="callout callout-info" id="new-in-v14">
+          <p><strong>New in version 1.4.</strong></p>
+          <ul>
+            <li>61,566 Companies House records (dormant companies, property management companies and numbered shelf companies) are no longer published (see <a href="#withheld-records">Section 4</a>).</li>
+            <li>Five new rules link records that were previously held as separate organisations, and new rules decide which charity is the main record of a linked group (see <a href="#match-types">Annex A3</a>).</li>
+            <li>Type and subtype now reflect every register on which an organisation appears (see <a href="#organisation-types">Organisation Types</a>).</li>
+          </ul>
+          <p>The register has 64,086 fewer organisations than version 1.3.2. Read <a href="#comparing-with-v132">Comparing with version 1.3.2</a> before comparing counts across releases.</p>
+        </div>
       </div>
 
       <!-- Section 3: Dataset Contents -->
@@ -945,13 +956,13 @@ body.high-contrast .figure-caption {
         <h1>3. Dataset Contents</h1>
 
         <div class="stat-cards">
-          <div class="stat-card"><span class="number">780,314</span><span class="label">Organisations</span></div>
+          <div class="stat-card"><span class="number">716,228</span><span class="label">Organisations</span></div>
           <div class="stat-card"><span class="number">10</span><span class="label">Source Registers</span></div>
-          <div class="stat-card"><span class="number">140,721</span><span class="label">Cross-Register Links</span></div>
-          <div class="stat-card"><span class="number">381,727</span><span class="label">Currently Active</span></div>
+          <div class="stat-card"><span class="number">143,148</span><span class="label">Match Rows</span></div>
+          <div class="stat-card"><span class="number">330,149</span><span class="label">Currently Active</span></div>
         </div>
 
-        <p>The register is distributed as four CSV files:</p>
+        <p>The register is distributed as a ZIP file containing seven files: the four CSV files, this guide (HTML and PDF), and the licence text (<code>LICENCE.txt</code>). The four CSV files are:</p>
 
         <table>
           <thead>
@@ -964,280 +975,34 @@ body.high-contrast .figure-caption {
           <tbody>
             <tr>
               <td><code>TSCS_spine.spine.csv</code></td>
-              <td class="numeric">780,314</td>
-              <td>The deduplicated organisation register &mdash; one row per unique organisation</td>
+              <td class="numeric">716,228</td>
+              <td>The deduplicated organisation register &mdash; one row per organisation (its main record)</td>
             </tr>
             <tr>
               <td><code>TSCS_spine.supplementary.csv</code></td>
-              <td class="numeric">1,114,565</td>
+              <td class="numeric">1,094,501</td>
               <td>Alternative names, addresses, and dates from other source registers</td>
             </tr>
             <tr>
               <td><code>TSCS_spine.matches.csv</code></td>
-              <td class="numeric">140,721</td>
-              <td>Cross-register links between duplicate records, with match type</td>
+              <td class="numeric">143,148</td>
+              <td>Rows recording links between records, with match type (one row per rule per pair; 134,225 distinct pairs)</td>
             </tr>
             <tr>
               <td><code>TSCS_spine.SIC_codes.csv</code></td>
-              <td class="numeric">474,842</td>
+              <td class="numeric">411,010</td>
               <td>Standard Industrial Classification codes derived from Companies House, one code per row</td>
             </tr>
           </tbody>
         </table>
 
-        <h3 id="organisation-types">Organisation Types</h3>
-
-        <p>The <code>cso_type</code> field classifies organisations into four main types: Charity, CIC, Co-operative/Mutual, and Other. The <code>cso_subtype</code> field provides a finer-grained classification: Charities, CICs, and Co-operatives/Mutuals pass through unchanged, while the &lsquo;Other&rsquo; category is disaggregated into subtypes using Companies House SIC (Standard Industrial Classification) codes and organisation name patterns. The classification applies SIC division codes (the first two digits of the primary SIC code) alongside keyword matching on organisation names. Rules are applied in a documented first-match priority order: each organisation receives the first subtype whose rule it satisfies (dormant companies first, then SIC-division rules, then name-pattern rules). Name-pattern rules also apply when an organisation has no usable five-digit SIC code, so an organisation cannot escape classification simply because its SIC information is missing or in a legacy format. Where a charity is linked to a company registered as a Community Interest Company, the register follows the Companies House record: in this release uHub Therapy Centre and RiChmusicNI are both classified as CICs rather than charities.</p>
-
-        <p>Table 1 shows the composition of the sector by organisation type, country, and status. Percentages are calculated within each status-country group (for example, of all active organisations in Scotland, 78.9% are charities).</p>
-
-        <p>Property management companies dominate the &lsquo;Other&rsquo; category among active organisations in England (44.0% of active &lsquo;Other&rsquo; organisations, equivalent to about 15% of all active English organisations) and are also prominent in Wales (22.3%), reflecting the prevalence of residential leasehold structures; they are far rarer in Scotland (3.0%). The residual &lsquo;Other Company Limited By Guarantee&rsquo; category remains the largest subtype among dissolved &lsquo;Other&rsquo; organisations in every country (61&ndash;66%).</p>
-
-
-        <div style="margin: 24px 0; overflow-x: auto;">
-          <table style="min-width: 700px;">
-            <thead>
-              <tr>
-                <th colspan="9" style="text-align: center; font-family: 'Lora', Georgia, serif; font-size: 1.1em; background: #1A6B7C; color: #fff;">Table 1: Civil society organisations by type, country, and status</th>
-              </tr>
-              <tr>
-                <th colspan="9" style="text-align: center; font-size: 0.88em; font-weight: 400; background: #1A6B7C; color: rgba(255,255,255,0.85); border-bottom: 2px solid #1A6B7C;">Panel A: column percentages within each status-country group. Panel B: column percentages within the &lsquo;Other&rsquo; category.</th>
-              </tr>
-              <tr>
-                <th rowspan="2"></th>
-                <th colspan="4" style="text-align: center; border-bottom: 1px solid #dde4ea;">Active</th>
-                <th colspan="4" style="text-align: center; border-left: 2px solid #dde4ea; border-bottom: 1px solid #dde4ea;">Dissolved</th>
-              </tr>
-              <tr>
-                <th class="numeric">England</th>
-                <th class="numeric">N.&nbsp;Ireland</th>
-                <th class="numeric">Scotland</th>
-                <th class="numeric">Wales</th>
-                <th class="numeric" style="border-left: 2px solid #dde4ea;">England</th>
-                <th class="numeric">N.&nbsp;Ireland</th>
-                <th class="numeric">Scotland</th>
-                <th class="numeric">Wales</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td colspan="9" style="font-weight: 700; background: #e6eff4; color: #1A6B7C; padding: 6px 14px;">Panel A: Organisation type</td>
-              </tr>
-              <tr>
-                <td>Community Interest Company</td>
-                <td class="numeric">11.7%</td>
-                <td class="numeric">6.3%</td>
-                <td class="numeric">7.0%</td>
-                <td class="numeric">11.9%</td>
-                <td class="numeric" style="border-left: 2px solid #dde4ea;">9.7%</td>
-                <td class="numeric">13.8%</td>
-                <td class="numeric">6.5%</td>
-                <td class="numeric">8.9%</td>
-              </tr>
-              <tr>
-                <td>Charity</td>
-                <td class="numeric">50.7%</td>
-                <td class="numeric">73.0%</td>
-                <td class="numeric">78.9%</td>
-                <td class="numeric">55.2%</td>
-                <td class="numeric" style="border-left: 2px solid #dde4ea;">48.2%</td>
-                <td class="numeric">34.1%</td>
-                <td class="numeric">72.7%</td>
-                <td class="numeric">55.1%</td>
-              </tr>
-              <tr>
-                <td>Co-operative / Mutual</td>
-                <td class="numeric">2.7%</td>
-                <td class="numeric">4.6%</td>
-                <td class="numeric">2.2%</td>
-                <td class="numeric">4.5%</td>
-                <td class="numeric" style="border-left: 2px solid #dde4ea;">4.0%</td>
-                <td class="numeric">2.8%</td>
-                <td class="numeric">2.9%</td>
-                <td class="numeric">5.1%</td>
-              </tr>
-              <tr>
-                <td>Other</td>
-                <td class="numeric">34.9%</td>
-                <td class="numeric">16.1%</td>
-                <td class="numeric">12.0%</td>
-                <td class="numeric">28.3%</td>
-                <td class="numeric" style="border-left: 2px solid #dde4ea;">38.1%</td>
-                <td class="numeric">49.3%</td>
-                <td class="numeric">17.9%</td>
-                <td class="numeric">30.8%</td>
-              </tr>
-              <tr>
-                <td><em>Organisations (N)</em></td>
-                <td class="numeric"><em>310,862</em></td>
-                <td class="numeric"><em>9,313</em></td>
-                <td class="numeric"><em>29,183</em></td>
-                <td class="numeric"><em>14,412</em></td>
-                <td class="numeric" style="border-left: 2px solid #dde4ea;"><em>314,603</em></td>
-                <td class="numeric"><em>3,897</em></td>
-                <td class="numeric"><em>26,951</em></td>
-                <td class="numeric"><em>15,400</em></td>
-              </tr>
-              <tr>
-                <td colspan="9" style="font-weight: 700; background: #e6eff4; color: #1A6B7C; padding: 6px 14px;">Panel B: Subtypes of &lsquo;Other&rsquo; (% within Other)</td>
-              </tr>
-              <tr>
-                <td>Other Company Limited By Guarantee</td>
-                <td class="numeric">29.0%</td>
-                <td class="numeric">31.4%</td>
-                <td class="numeric">48.0%</td>
-                <td class="numeric">37.6%</td>
-                <td class="numeric" style="border-left: 2px solid #dde4ea;">64.6%</td>
-                <td class="numeric">61.4%</td>
-                <td class="numeric">65.7%</td>
-                <td class="numeric">61.1%</td>
-              </tr>
-              <tr>
-                <td>Property Management Company</td>
-                <td class="numeric">44.0%</td>
-                <td class="numeric">10.9%</td>
-                <td class="numeric">3.0%</td>
-                <td class="numeric">22.3%</td>
-                <td class="numeric" style="border-left: 2px solid #dde4ea;">5.9%</td>
-                <td class="numeric">2.1%</td>
-                <td class="numeric">1.6%</td>
-                <td class="numeric">4.8%</td>
-              </tr>
-              <tr>
-                <td>Education Institution</td>
-                <td class="numeric">7.3%</td>
-                <td class="numeric">13.1%</td>
-                <td class="numeric">9.3%</td>
-                <td class="numeric">6.3%</td>
-                <td class="numeric" style="border-left: 2px solid #dde4ea;">9.3%</td>
-                <td class="numeric">8.0%</td>
-                <td class="numeric">6.2%</td>
-                <td class="numeric">8.4%</td>
-              </tr>
-              <tr>
-                <td>Sports Club</td>
-                <td class="numeric">5.2%</td>
-                <td class="numeric">14.5%</td>
-                <td class="numeric">13.0%</td>
-                <td class="numeric">15.9%</td>
-                <td class="numeric" style="border-left: 2px solid #dde4ea;">2.6%</td>
-                <td class="numeric">5.2%</td>
-                <td class="numeric">5.1%</td>
-                <td class="numeric">5.1%</td>
-              </tr>
-              <tr>
-                <td>Arts Organisation</td>
-                <td class="numeric">2.3%</td>
-                <td class="numeric">6.3%</td>
-                <td class="numeric">6.8%</td>
-                <td class="numeric">4.5%</td>
-                <td class="numeric" style="border-left: 2px solid #dde4ea;">3.3%</td>
-                <td class="numeric">5.3%</td>
-                <td class="numeric">6.2%</td>
-                <td class="numeric">5.1%</td>
-              </tr>
-              <tr>
-                <td>Membership Organisation</td>
-                <td class="numeric">3.1%</td>
-                <td class="numeric">6.3%</td>
-                <td class="numeric">7.2%</td>
-                <td class="numeric">3.6%</td>
-                <td class="numeric" style="border-left: 2px solid #dde4ea;">2.5%</td>
-                <td class="numeric">3.5%</td>
-                <td class="numeric">4.5%</td>
-                <td class="numeric">3.1%</td>
-              </tr>
-              <tr>
-                <td>Social Services Organisation</td>
-                <td class="numeric">1.8%</td>
-                <td class="numeric">3.7%</td>
-                <td class="numeric">2.0%</td>
-                <td class="numeric">1.7%</td>
-                <td class="numeric" style="border-left: 2px solid #dde4ea;">3.5%</td>
-                <td class="numeric">3.7%</td>
-                <td class="numeric">2.1%</td>
-                <td class="numeric">3.2%</td>
-              </tr>
-              <tr>
-                <td>Health Organisation</td>
-                <td class="numeric">1.4%</td>
-                <td class="numeric">2.9%</td>
-                <td class="numeric">2.2%</td>
-                <td class="numeric">1.6%</td>
-                <td class="numeric" style="border-left: 2px solid #dde4ea;">2.9%</td>
-                <td class="numeric">3.9%</td>
-                <td class="numeric">3.4%</td>
-                <td class="numeric">3.5%</td>
-              </tr>
-              <tr>
-                <td>Dormant Company</td>
-                <td class="numeric">2.1%</td>
-                <td class="numeric">3.7%</td>
-                <td class="numeric">1.9%</td>
-                <td class="numeric">3.8%</td>
-                <td class="numeric" style="border-left: 2px solid #dde4ea;">2.3%</td>
-                <td class="numeric">3.8%</td>
-                <td class="numeric">2.7%</td>
-                <td class="numeric">2.6%</td>
-              </tr>
-              <tr>
-                <td>Religious Organisation</td>
-                <td class="numeric">1.6%</td>
-                <td class="numeric">4.3%</td>
-                <td class="numeric">2.0%</td>
-                <td class="numeric">0.9%</td>
-                <td class="numeric" style="border-left: 2px solid #dde4ea;">2.0%</td>
-                <td class="numeric">2.4%</td>
-                <td class="numeric">1.2%</td>
-                <td class="numeric">1.0%</td>
-              </tr>
-              <tr>
-                <td>Professional / Trade Body</td>
-                <td class="numeric">2.2%</td>
-                <td class="numeric">2.8%</td>
-                <td class="numeric">4.3%</td>
-                <td class="numeric">1.8%</td>
-                <td class="numeric" style="border-left: 2px solid #dde4ea;">1.1%</td>
-                <td class="numeric">0.8%</td>
-                <td class="numeric">1.3%</td>
-                <td class="numeric">2.1%</td>
-              </tr>
-              <tr>
-                <td>Housing Association</td>
-                <td class="numeric">0.1%</td>
-                <td class="numeric">0.1%</td>
-                <td class="numeric">0.1%</td>
-                <td class="numeric">0.0%</td>
-                <td class="numeric" style="border-left: 2px solid #dde4ea;">0.1%</td>
-                <td class="numeric">0.0%</td>
-                <td class="numeric">0.1%</td>
-                <td class="numeric">0.0%</td>
-              </tr>
-              <tr>
-                <td><em>&lsquo;Other&rsquo; organisations (N)</em></td>
-                <td class="numeric"><em>108,478</em></td>
-                <td class="numeric"><em>1,499</em></td>
-                <td class="numeric"><em>3,488</em></td>
-                <td class="numeric"><em>4,083</em></td>
-                <td class="numeric" style="border-left: 2px solid #dde4ea;"><em>119,837</em></td>
-                <td class="numeric"><em>1,922</em></td>
-                <td class="numeric"><em>4,826</em></td>
-                <td class="numeric"><em>4,750</em></td>
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <td colspan="9" style="font-size: 0.85em; color: #5A7A8A; padding: 8px 14px; border-top: 2px solid #1A6B7C;">Source: UK Civil Society Organisation Register v1.3.2. Country is assigned from the registered-address postcode via the National Statistics Postcode Lookup; organisations without a mappable UK postcode (around 7% of records, including most housing-regulator records) are excluded from this table. Subtype labels are the values of the <code>cso_subtype</code> field.</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
+        <p>Three groups of Companies House records (61,566 in all) are built but not published in version 1.4. They are described, with the classification of organisations into types, in <a href="#withheld-records">Section 4</a>.</p>
 
         <!-- 3.1 Spine file -->
         <div class="section level2">
           <h2>3.1 Organisation Register (Spine)</h2>
 
-          <p>The main file contains one row per unique organisation. Where an organisation appears in multiple registers, the record from the highest-precedence source is used (see <a href="#source-precedence">Section A2</a>). Fields include the organisation name, registered address, registration and removal dates, source register, and a flag indicating whether the organisation is a Community Interest Company.</p>
+          <p>The spine file contains one row per organisation: its main record. Where an organisation appears in multiple registers, the record from the highest-precedence source is the main record (see <a href="#source-precedence">Section A2</a>). Fields include the organisation name, registered address, registration and removal dates, source register, and a flag indicating whether the organisation is a Community Interest Company.</p>
 
           <h3>Field Descriptions</h3>
 
@@ -1262,7 +1027,7 @@ body.high-contrast .figure-caption {
               </tr>
               <tr>
                 <td><code>normalisedname</code></td>
-                <td>Name normalised to uppercase with extra spaces and punctuation removed, used for matching</td>
+                <td>Name converted to uppercase, with punctuation and extra spaces removed and &ldquo;&amp;&rdquo; replaced by &ldquo;AND&rdquo;; used for matching</td>
                 <td>Text</td>
               </tr>
               <tr>
@@ -1287,27 +1052,27 @@ body.high-contrast .figure-caption {
               </tr>
               <tr>
                 <td><code>removeddate</code></td>
-                <td>Dissolution or removal date according to the newest authoritative source record; blank if currently active (dd/mm/yyyy). Removal dates from older, superseded records are retained in the supplementary file rather than here</td>
+                <td>Date the organisation was removed from its register (dissolved, removed or deregistered), according to the newest authoritative source record; blank if currently active (dd/mm/yyyy). Removal dates from older, superseded records are retained in the supplementary file rather than here</td>
                 <td>Date</td>
               </tr>
               <tr>
                 <td><code>source_register</code></td>
-                <td>Name of the source register providing the primary record (e.g. &ldquo;Charity Commission for England and Wales&rdquo;)</td>
+                <td>Name of the source register providing the main record (e.g. &ldquo;Charity Commission for England and Wales&rdquo;)</td>
                 <td>Text</td>
               </tr>
               <tr>
                 <td><code>is_cic</code></td>
-                <td>Boolean flag indicating whether the organisation is a Community Interest Company (<code>True</code>/<code>False</code>)</td>
+                <td><code>True</code> when the main record, or any record linked to it, is a Community Interest Company on Companies House; otherwise <code>False</code>. A CIC that converted to a CIO (match type <code>cic converted to cio</code>) does not pass the flag on</td>
                 <td>Boolean</td>
               </tr>
               <tr>
                 <td><code>cso_type</code></td>
-                <td>High-level organisation type: <code>Charity</code>, <code>CIC</code>, <code>Co-operative / Mutual</code>, or <code>Other</code>. Derived from <code>source_register</code> and <code>is_cic</code></td>
+                <td>High-level organisation type: <code>Charity</code>, <code>CIC</code>, <code>Co-operative / Mutual</code>, or <code>Other</code>, decided from the registers of <strong>all</strong> records linked to the organisation (CIC is tested first)</td>
                 <td>Text</td>
               </tr>
               <tr>
                 <td><code>cso_subtype</code></td>
-                <td>Detailed organisation subtype. Charities, CICs, and co-operatives pass through unchanged. &lsquo;Other&rsquo; is disaggregated into subtypes using SIC codes and organisation name patterns (see <a href="#organisation-types">Organisation Types</a>)</td>
+                <td>Detailed organisation subtype. Charities, CICs, and co-operatives keep their type as their subtype. &lsquo;Other&rsquo; is divided into subtypes using SIC codes and word patterns in organisation names (see <a href="#organisation-types">Organisation Types</a>)</td>
                 <td>Text</td>
               </tr>
             </tbody>
@@ -1315,7 +1080,7 @@ body.high-contrast .figure-caption {
 
           <h3>Sample Data</h3>
 
-          <p>The table below shows one example organisation from each of the eight primary source registers, plus two Community Interest Companies.</p>
+          <p>The table below shows one example organisation from each of the eight registers that supply main records, plus two organisations classified as CICs. The last row, GB-CHC-518004, is a registered charity linked to a CIC company, so it is classified as CIC (see <a href="#organisation-types">Organisation Types</a>).</p>
 
           <table>
             <thead>
@@ -1383,7 +1148,7 @@ body.high-contrast .figure-caption {
               </tr>
               <tr>
                 <td><code>GB-MPR-1231W</code></td>
-                <td>&ldquo;Sankey&rdquo; Working Men&rsquo;s Club and Institute</td>
+                <td>&quot;Sankey&quot; Working Men&#39;s Club and Institute</td>
                 <td>WS8 6JB</td>
                 <td>12/04/1937</td>
                 <td>Mutuals Public Register</td>
@@ -1443,7 +1208,7 @@ body.high-contrast .figure-caption {
         <div class="section level2">
           <h2>3.2 Supplementary Records</h2>
 
-          <p>Where an organisation has additional names, addresses, or dates from other source registers or historical data iterations, these are stored in the supplementary file. This includes &ldquo;Also Known As&rdquo; names, previous addresses, and alternative registration or removal dates. Each supplementary row is linked to the main spine record by the <code>uid</code> field.</p>
+          <p>Where an organisation has additional names, addresses, or dates from other source registers or historical data iterations, these are stored in the supplementary file. This includes &ldquo;Also Known As&rdquo; names, previous addresses, and alternative registration or removal dates. Each supplementary row is linked to the main record by the <code>uid</code> field.</p>
 
           <div class="callout callout-info">
             <p><strong>How to read supplementary rows.</strong> An organisation&rsquo;s historical names, addresses and dates are collected as independent sets: a row&rsquo;s name and address are not asserted to belong together, and a row may populate only some fields. Treat each populated value as &ldquo;a name (or address, or date) recorded for this organisation at some point&rdquo;, not as a coherent historical record. Note also that rows may carry the <code>uid</code> of an organisation that was merged into another during linkage &mdash; the full set of organisations represented in a release is the spine <em>plus</em> the uids appearing in the matches file. Historical variants that current register downloads no longer publish are carried forward from the previous release, so this history is never lost by a rebuild.</p>
@@ -1462,7 +1227,7 @@ body.high-contrast .figure-caption {
             <tbody>
               <tr>
                 <td><code>uid</code></td>
-                <td>UID of the organisation this variant belongs to. This is either a spine UID or the UID of a record that was absorbed into another organisation during linkage; in the latter case it joins to the spine via the matches file rather than directly</td>
+                <td>UID of the organisation this variant belongs to. This is either the UID of a main record or the UID of a linked record; in the latter case it joins to the spine file through the matches file rather than directly (see <a href="#using-the-files">Using the Files</a>)</td>
                 <td>Text</td>
               </tr>
               <tr>
@@ -1497,7 +1262,7 @@ body.high-contrast .figure-caption {
               </tr>
               <tr>
                 <td><code>removeddate</code></td>
-                <td>Alternative removal or dissolution date (dd/mm/yyyy)</td>
+                <td>Alternative removal date (dd/mm/yyyy)</td>
                 <td>Date</td>
               </tr>
               <tr>
@@ -1515,7 +1280,7 @@ body.high-contrast .figure-caption {
 
           <h3>Sample Data</h3>
 
-          <p>The example below shows supplementary records for two organisations. The charity GB-CHC-200009 has three alternative addresses from historical CCEW data, while its corresponding Companies House record (GB-COH-00686799) provides an alternative name.</p>
+          <p>The example below shows supplementary records for two organisations. The charity GB-CHC-200009 has three alternative addresses from historical CCEW data, while its corresponding Companies House record (GB-COH-00686799) provides an alternative name. The table shows a selection of rows: in the file, rows can repeat (the same address may appear more than once) and a row can be blank apart from its <code>uid</code> and source, so drop duplicate rows before counting an organisation&rsquo;s addresses.</p>
 
           <table>
             <thead>
@@ -1567,7 +1332,7 @@ body.high-contrast .figure-caption {
           </table>
 
           <div class="callout callout-tip">
-            <p><strong>Tip:</strong> Most supplementary rows join to the spine directly on <code>uid</code>, but a supplementary <code>uid</code> is not guaranteed to appear in the spine: it may belong to a record absorbed during linkage, in which case the matches file provides the route to the spine parent. Each organisation may have multiple supplementary rows &mdash; one for each alternative name, address, or date found across source registers. The relationship is one-to-many.</p>
+            <p><strong>Tip:</strong> Most supplementary rows join to the spine directly on <code>uid</code>, but a supplementary <code>uid</code> is not guaranteed to appear in the spine: it may belong to a linked record, in which case the matches file provides the route to the main record. Each organisation may have multiple supplementary rows &mdash; one for each alternative name, address, or date found across source registers. The relationship is one-to-many.</p>
           </div>
         </div>
 
@@ -1575,7 +1340,7 @@ body.high-contrast .figure-caption {
         <div class="section level2">
           <h2>3.3 Cross-Register Matches</h2>
 
-          <p>The matches file records every link identified between organisations across different source registers. Each row represents a pair of matched records, with the UIDs, source IDs, and source registers for both sides of the match, along with the method used to establish the link.</p>
+          <p>The matches file records the links found between records. Each row names a pair of records, with the UIDs, source IDs and source registers of both, and the rule that linked them. There is one row for each rule that linked a pair, so the 143,148 rows cover 134,225 distinct pairs. The rows are not all links between registers: 6,766 link two records from the same register (mostly <code>ftc</code>), 1,991 have a blank <code>uid</code> and do not combine the two records, and 375 are records of consolidation (<code>merge via bridge</code>).</p>
 
           <h3>Field Descriptions</h3>
 
@@ -1590,7 +1355,7 @@ body.high-contrast .figure-caption {
             <tbody>
               <tr>
                 <td><code>uid</code></td>
-                <td>Final spine UID of the record that represents this matched pair in the register (the &ldquo;absorbing&rdquo; parent). Blank for association-only links, which record shared evidence between two records without consolidating either endpoint (2,164 rows in this release)</td>
+                <td>Identifier of the main record that holds the record named in this row. It is blank in 1,991 rows. These are all 1,244 <code>companyid - companyid</code> rows, which record a shared company number without combining the two records, and 747 rows of other types in which a record matched a second organisation but was placed with another one. Each end of a blank row may itself sit inside another organisation; use the other rows of the matches file to find its main record</td>
                 <td>Text</td>
               </tr>
               <tr>
@@ -1600,7 +1365,7 @@ body.high-contrast .figure-caption {
               </tr>
               <tr>
                 <td><code>orgA_source</code></td>
-                <td>Source register code for Organisation A (e.g. <code>ccew</code>, <code>CH</code>)</td>
+                <td>Source register code for Organisation A (see the table of source codes below)</td>
                 <td>Text</td>
               </tr>
               <tr>
@@ -1631,9 +1396,33 @@ body.high-contrast .figure-caption {
             </tbody>
           </table>
 
+          <p>The source codes used in <code>orgA_source</code> and <code>orgB_source</code> are:</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Source code</th>
+                <th>Register</th>
+                <th>UID prefix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>ccew</code></td><td>Charity Commission for England and Wales</td><td><code>GB-CHC-</code></td></tr>
+              <tr><td><code>OSCR</code></td><td>Scottish Charity Register</td><td><code>GB-SC-</code></td></tr>
+              <tr><td><code>ccni</code></td><td>Charity Commission for Northern Ireland</td><td><code>GB-NIC-</code></td></tr>
+              <tr><td><code>CH</code></td><td>Companies House</td><td><code>GB-COH-</code></td></tr>
+              <tr><td><code>mutuals</code></td><td>Mutuals Public Register (FCA)</td><td><code>GB-MPR-</code></td></tr>
+              <tr><td><code>CoOps</code></td><td>Co-operatives UK</td><td><code>GB-COOP-</code></td></tr>
+              <tr><td><code>carequalitycommission</code></td><td>Care Quality Commission</td><td><code>GB-CQC-</code></td></tr>
+              <tr><td><code>careinspectoratescot</code></td><td>Care Inspectorate Scotland</td><td><code>GB-CIS-</code></td></tr>
+              <tr><td><code>socialhousingengland</code></td><td>Social Housing England</td><td><code>GB-SHPE-</code></td></tr>
+              <tr><td><code>scottishhousingregulator</code></td><td>Scottish Housing Regulator</td><td><code>GB-SHR-</code></td></tr>
+            </tbody>
+          </table>
+
           <h3>Sample Data</h3>
 
-          <p>Each row links two organisation records from different sources (or, occasionally, the same source). The example rows below illustrate the main match types. The last row is not a match but a consolidation: Equality Period Limited (GB-NIC-108424) is linked to its Northern Irish company by name, and WIRRAL CLUB LIMITED (GB-CHC-1177821) absorbed the separate Mutuals Public Register entry GB-MPR-29858R after the Companies House record GB-COH-11092810 was found to match both of them.</p>
+          <p>Each row links two records, usually from different registers. The examples illustrate the main match types. One pair can appear in several rows, one for each rule that linked it: GB-CHC-200103 and GB-SHPE-A2072 appear twice, as <code>ftc</code> and <code>name - housing</code>. The second-to-last row links Equality Period Limited (GB-NIC-108424) to its Northern Irish company by name. The last row is not a match but a record of consolidation: WIRRAL CLUB LIMITED (GB-CHC-1177821) absorbed the separate Mutuals Public Register entry GB-MPR-29858R after the Companies House record GB-COH-11092810 was found to match both.</p>
 
           <table>
             <thead>
@@ -1689,9 +1478,9 @@ body.high-contrast .figure-caption {
                 <td>name - housing</td>
               </tr>
               <tr>
-                <td><code>GB-CHC-200124</code></td>
-                <td>ccew</td>
                 <td><code>GB-CHC-285317</code></td>
+                <td>ccew</td>
+                <td><code>GB-CHC-200124</code></td>
                 <td>ccew</td>
                 <td>companyid - companyid</td>
               </tr>
@@ -1732,12 +1521,12 @@ body.high-contrast .figure-caption {
             <tbody>
               <tr>
                 <td><code>ftc</code></td>
-                <td class="numeric">73,307</td>
-                <td>Find That Charity lookup table (includes historic re-registrations)</td>
+                <td class="numeric">73,390</td>
+                <td>Find That Charity lookup table (includes historic re-registrations, and transfers in the Charity Commission&rsquo;s Register of Mergers)</td>
               </tr>
               <tr>
                 <td><code>companyid - id_in_source</code></td>
-                <td class="numeric">37,759</td>
+                <td class="numeric">37,756</td>
                 <td>Charity register links to Companies House via company number</td>
               </tr>
               <tr>
@@ -1767,7 +1556,7 @@ body.high-contrast .figure-caption {
               </tr>
               <tr>
                 <td><code>charityno - cqc</code></td>
-                <td class="numeric">1,494</td>
+                <td class="numeric">1,488</td>
                 <td>CQC provider&rsquo;s recorded charity number identifies the charity directly</td>
               </tr>
               <tr>
@@ -1782,8 +1571,8 @@ body.high-contrast .figure-caption {
               </tr>
               <tr>
                 <td><code>companyid - companyid</code></td>
-                <td class="numeric">1,328</td>
-                <td>Two records sharing the same registered company number</td>
+                <td class="numeric">1,244</td>
+                <td>Two records carry the same company number. This is recorded as evidence only: the records stay separate and <code>uid</code> is blank</td>
               </tr>
               <tr>
                 <td><code>society number - companies house</code></td>
@@ -1792,8 +1581,41 @@ body.high-contrast .figure-caption {
               </tr>
               <tr>
                 <td><code>merge via bridge</code></td>
-                <td class="numeric">339</td>
+                <td class="numeric">375</td>
                 <td>Not a matching method but a record of consolidation: a third record matched two organisations from different registers on strong enough evidence, so the two were combined into one and this row names the record that was folded in</td>
+              </tr>
+              <tr>
+                <td colspan="3" style="font-weight: 700; background: #e6eff4; color: #1A6B7C; padding: 6px 14px;">Match types new in version 1.4</td>
+              </tr>
+              <tr>
+                <td><code>companyid - accounts regex</code></td>
+                <td class="numeric">1,853</td>
+                <td>New in v1.4. A company number found by searching the text of the charity&rsquo;s own filed accounts, confirmed against Companies House, links the company to the charity (1,615 links in England and Wales, 148 in Northern Ireland and 90 in Scotland; highest-confidence results only)</td>
+              </tr>
+              <tr>
+                <td><code>cic converted to cio</code></td>
+                <td class="numeric">405</td>
+                <td>New in v1.4. A Community Interest Company that converted to a Charitable Incorporated Organisation: the names agree and the company closed on, or within a month of, the day the CIO was registered (or, if the names differ, the dates are the same day, the postcode is shared and Companies House marks the company as converted or closed). England and Wales CIOs only: all 405 main records are <code>GB-CHC-</code></td>
+              </tr>
+              <tr>
+                <td><code>name - trustee company</code></td>
+                <td class="numeric">113</td>
+                <td>New in v1.4. A trustee company linked to the charity it acts for: the same name once the word &ldquo;Trustee&rdquo; (and similar) is removed, at the same postcode</td>
+              </tr>
+              <tr>
+                <td><code>name - coop</code></td>
+                <td class="numeric">18</td>
+                <td>New in v1.4. A Co-operatives UK record with no other link, matched to the one record on another register with the same cleaned name and the same postcode</td>
+              </tr>
+              <tr>
+                <td><code>charity and company numbers - cqc</code></td>
+                <td class="numeric">12</td>
+                <td>New in v1.4. A CQC provider reports both a charity number and a company number, and the charity and the company also share a postcode or a name</td>
+              </tr>
+              <tr>
+                <td><strong>Total</strong></td>
+                <td class="numeric"><strong>143,148</strong></td>
+                <td>All match rows</td>
               </tr>
             </tbody>
           </table>
@@ -1803,7 +1625,7 @@ body.high-contrast .figure-caption {
         <div class="section level2">
           <h2>3.4 SIC Codes</h2>
 
-          <p>Standard Industrial Classification (SIC) codes derived from Companies House records. Each row contains exactly one atomic SIC code: 458,697 rows carry a five-digit SIC 2007 code and 16,145 rows carry a four-digit code from older SIC taxonomies, retained as provenance. An organisation may have several codes, so the relationship to the spine is one-to-many (474,842 rows covering 359,287 organisations). SIC codes enable classification of organisations by industry sector.</p>
+          <p>Standard Industrial Classification (SIC) codes derived from Companies House records. Each row contains exactly one SIC code (one code per row): 395,643 rows carry a five-digit SIC 2007 code and 15,367 rows carry a four-digit code from older SIC taxonomies, kept for reference. An organisation may have several codes, so the relationship to the spine is one-to-many (411,010 rows covering 298,340 organisations). SIC codes enable classification of organisations by industry sector.</p>
 
           <h3>Field Descriptions</h3>
 
@@ -1818,20 +1640,35 @@ body.high-contrast .figure-caption {
             <tbody>
               <tr>
                 <td><code>uid</code></td>
-                <td>Organisation UID, remapped to the final spine record. Where a company was matched to a charity or other higher-precedence record, its SIC codes are recorded under that parent UID (56,314 rows, 11.9%, carry a non-<code>GB-COH-</code> UID such as <code>GB-CHC-</code>)</td>
+                <td>UID of the organisation&rsquo;s main record. Where a company was matched to a charity or other higher-precedence record, its SIC codes are recorded under that main record&rsquo;s UID (59,339 rows, 14.4%, carry a non-<code>GB-COH-</code> UID such as <code>GB-CHC-</code>)</td>
                 <td>Text</td>
               </tr>
               <tr>
                 <td><code>SIC</code></td>
-                <td>A single four- or five-digit SIC code (e.g. <code>94120</code> for &ldquo;Activities of professional membership organisations&rdquo;). Five-digit codes are SIC 2007; four-digit codes are legacy taxonomy values retained as provenance</td>
+                <td>A single four- or five-digit SIC code (e.g. <code>94120</code> for &ldquo;Activities of professional membership organisations&rdquo;). Five-digit codes are SIC 2007; four-digit codes are legacy taxonomy values kept for reference</td>
                 <td>Text</td>
               </tr>
             </tbody>
           </table>
 
           <div class="callout callout-info">
-            <p><strong>Note:</strong> SIC codes originate from Companies House filings, but because UIDs are remapped to the final spine parent, the file joins directly to the spine on <code>uid</code> wherever the organisation is represented there &mdash; a charity matched to a company therefore carries that company&rsquo;s SIC codes under its own charity UID, with no extra join required. The matches file retains the underlying Companies House provenance for anyone who needs it.</p>
+            <p><strong>Note:</strong> SIC codes originate from Companies House filings, but because each code is recorded under the UID of the main record, the file joins directly to the spine on <code>uid</code> wherever the organisation is represented there &mdash; a charity matched to a company therefore carries that company&rsquo;s SIC codes under its own charity UID, with no extra join required. The matches file retains the underlying Companies House provenance for anyone who needs it.</p>
           </div>
+        </div>
+
+        <!-- 3.5 Using the files -->
+        <div class="section level2">
+          <h2 id="using-the-files">3.5 Using the Files</h2>
+
+          <p>The four files together name 849,646 identifiers, of which 716,228 are main records. The rest are linked records: they appear in the matches file, and 95,420 of them also have rows in the supplementary file (212,216 rows, 19.4% of that file). The steps below cover the most common tasks.</p>
+
+          <ol>
+            <li><strong>Find the organisation for any identifier.</strong> An identifier&rsquo;s main record is (i) itself, if it is a <code>uid</code> in the spine file; otherwise (ii) the <code>uid</code> of every row of the matches file where it is <code>orgA_uid</code> or <code>orgB_uid</code> <strong>and <code>uid</code> is not blank</strong>; and (iii) on rows of the matches file where it is <code>orgA_uid</code> or <code>orgB_uid</code> and <code>uid</code> is blank, the other identifier of the pair, if that other identifier is a <code>uid</code> in the spine file. If you find more than one, see &ldquo;Matching limitations&rdquo; in Section 7: 540 identifiers are linked to more than one organisation.</li>
+            <li><strong>Count each organisation once</strong> by counting rows of the spine file. Do not count rows of the matches file: a pair linked by several rules appears once per rule (143,148 rows but 134,225 distinct pairs; GB-CHC-200453 and GB-CQC-1-151675564 appear in four rows), and some rows record shared evidence without combining the two records.</li>
+            <li><strong>Active organisations</strong> are those with a blank <code>removeddate</code> (see the caveats in Section 7).</li>
+            <li><strong>Withheld organisations</strong> are in none of the four files (see <a href="#withheld-records">Section 4</a>).</li>
+            <li><strong>Datasets keyed on earlier releases</strong> may hold identifiers that are no longer main records; resolve them through step 1.</li>
+          </ol>
         </div>
       </div>
 
@@ -1839,7 +1676,7 @@ body.high-contrast .figure-caption {
       <div class="section level1">
         <h1>4. Coverage &amp; Composition</h1>
 
-        <p>The register covers 780,314 organisations, of which 381,727 (48.9%) are currently active (no removal date) and 398,587 (51.1%) are dissolved or removed.</p>
+        <p>The register covers 716,228 organisations, of which 330,149 (46.1%) are currently active (no removal date) and 386,079 (53.9%) are removed. From version 1.4 dormant companies, property management companies and numbered shelf companies are not published (see <a href="#withheld-records">Records Withheld from Version 1.4</a> below), which accounts for 61,566 of the 64,086 fall from version 1.3.2; the remaining 2,520 is the net effect of the new links (Section 10).</p>
 
 
         <h3>Organisations by Source Register</h3>
@@ -1855,93 +1692,321 @@ body.high-contrast .figure-caption {
           <tbody>
             <tr>
               <td>Charity Commission for England and Wales</td>
-              <td class="numeric">351,761</td>
-              <td class="numeric">45.1%</td>
+              <td class="numeric">351,686</td>
+              <td class="numeric">49.1%</td>
             </tr>
             <tr>
               <td>Companies House</td>
-              <td class="numeric">333,483</td>
-              <td class="numeric">42.7%</td>
+              <td class="numeric">269,490</td>
+              <td class="numeric">37.6%</td>
             </tr>
             <tr>
               <td>Scottish Charity Register</td>
               <td class="numeric">53,846</td>
-              <td class="numeric">6.9%</td>
+              <td class="numeric">7.5%</td>
             </tr>
             <tr>
               <td>Mutuals Public Register</td>
               <td class="numeric">32,147</td>
-              <td class="numeric">4.1%</td>
+              <td class="numeric">4.5%</td>
             </tr>
             <tr>
               <td>Charity Commission for Northern Ireland</td>
               <td class="numeric">8,339</td>
-              <td class="numeric">1.1%</td>
+              <td class="numeric">1.2%</td>
             </tr>
             <tr>
               <td>Co-operatives</td>
-              <td class="numeric">604</td>
+              <td class="numeric">586</td>
               <td class="numeric">0.1%</td>
-            </tr>
-            <tr>
-              <td>Social Housing England</td>
-              <td class="numeric">23</td>
-              <td class="numeric">&lt;0.1%</td>
             </tr>
             <tr>
               <td>Scottish Housing Regulator</td>
               <td class="numeric">111</td>
               <td class="numeric">&lt;0.1%</td>
             </tr>
+            <tr>
+              <td>Social Housing England</td>
+              <td class="numeric">23</td>
+              <td class="numeric">&lt;0.1%</td>
+            </tr>
           </tbody>
         </table>
 
         <div class="callout callout-info">
-          <p><strong>Note on source counts:</strong> These figures count the number of organisations whose <em>primary</em> record comes from each source. An organisation matched across registers appears only once, under its highest-precedence source. The Care Inspectorate Scotland and Care Quality Commission do not contribute primary records &mdash; they only appear in the matches file where they link to an existing spine record.</p>
+          <p><strong>Note on source counts:</strong> These figures count the number of organisations whose <em>main</em> record comes from each source. An organisation matched across registers appears only once, under its highest-precedence source. The Care Inspectorate Scotland and Care Quality Commission do not contribute main records &mdash; they only appear in the matches file where they link to an existing main record.</p>
+        </div>
+
+        <h3 id="withheld-records">Records Withheld from Version 1.4</h3>
+
+        <div class="callout callout-warning">
+          <p>The register is built from every organisation found on the source registers, but three groups of Companies House records are no longer published, because they are not civil society organisations in any useful sense: (1) companies classified as <em>Dormant Company</em> (5,643 records); (2) companies classified as <em>Property Management Company</em>, which are mostly flat and estate management companies (55,773 records); and (3) batches of numbered shelf companies &mdash; five or more companies at one postcode whose names differ only by a number, incorporated within a month of one another, linked to no other register, and all removed within three years of incorporation (161 records in 10 batches). In all, 61,566 records are withheld (less than the sum of the three groups, because 11 records are both a shelf company and dormant or property management), together with their rows in the supplementary, matches and SIC files. The list of withheld records is not published with the release; it is kept by the project for review. There is one exception: a dormant or property management company that is linked to a record on another register is kept, because that link is direct evidence of a real organisation. Five such records are published, and they are the only records in this release with the subtypes Dormant Company (2) and Property Management Company (3).</p>
+          <p><strong>How the groups are defined.</strong> A company is classed as dormant when its primary SIC code is 99999. It is classed as property management when its primary SIC code is in division 68 (real estate) or its name contains MANAGEMENT COMPANY, MANAGEMENT LIMITED, RTM, RIGHT TO MANAGE, FREEHOLD, COMMONHOLD or ESTATE MANAGEMENT. The subtype is never given to community land trusts or residents&rsquo;, tenants&rsquo; or community associations, whatever their SIC code or other name words, so these are published: 1,653 records in version 1.4 that would otherwise have been withheld (1,648 associations and 5 community land trusts). A residents&rsquo; association that reports itself as dormant (SIC code 99999) is still withheld under the dormant rule. Only organisations of type &lsquo;Other&rsquo; are withheld for these reasons: no charity, CIC or co-operative is affected. The name test is broad and may still catch a few community bodies (for example 4 allotment and 3 village hall companies). Of the 55,773 property management companies, 43,087 are withheld on their name alone. The shelf-company rule also withheld 35 CICs. Researchers studying residents&rsquo; management companies should use version 1.3.2 for these records, keeping in mind that its linkage is older.</p>
+        </div>
+
+        <h3 id="organisation-types">Organisation Types</h3>
+
+        <p>The <code>cso_type</code> field classifies organisations into four main types: Charity, CIC, Co-operative / Mutual and Other. The type is decided from the registers of all records linked to the organisation, and CIC is tested first. Where a charity is linked to a company registered as a CIC, the register follows the Companies House record. In this release 59 organisations whose main record is a charity are classified as CICs (for example uHub Therapy Centre and RiChmusicNI).</p>
+
+        <p>The <code>cso_subtype</code> field gives a finer classification. Charities, CICs and Co-operatives / Mutuals keep their type as their subtype. The &lsquo;Other&rsquo; type is divided into subtypes using Companies House SIC (Standard Industrial Classification) codes and word patterns in organisation names. Rules are applied in a fixed order and each organisation takes the first subtype whose rule it meets. The order is:</p>
+
+        <ol>
+          <li>Housing Association</li>
+          <li>Dormant Company</li>
+          <li>Property Management Company</li>
+          <li>Education Institution</li>
+          <li>Sports Club</li>
+          <li>Religious Organisation</li>
+          <li>Arts Organisation</li>
+          <li>Health Organisation</li>
+          <li>Social Services Organisation</li>
+          <li>Professional / Trade Body</li>
+          <li>Membership Organisation</li>
+        </ol>
+
+        <p>Anything left over becomes Other Company Limited By Guarantee. Most rules are met by <strong>either</strong> the organisation&rsquo;s primary SIC code (its first five-digit code) <strong>or</strong> a word pattern in its name; the Dormant, Health, Social Services, Professional and Membership rules use the SIC code only. Because the name test still applies when an organisation has no usable five-digit SIC code, an organisation is classified even when its SIC information is missing or in an older format. A table of the rules is in <a href="#subtype-rules">Annex A4</a>.</p>
+
+        <div class="callout callout-info">
+          <p><strong>New in version 1.4.</strong> The classification uses every register on which an organisation appears, not only the register of its main record. An organisation whose main record comes from Companies House but which is also on the Co-operatives UK list is now classified as Co-operative / Mutual (1,123 organisations), and one that is also on a housing regulator&rsquo;s register is now classified as Housing Association (26).</p>
+        </div>
+
+        <p>Table 1 shows the composition of the sector by organisation type, country, and status. Percentages are calculated within each status-country group (for example, of all active organisations in Scotland, 79.6% are charities).</p>
+
+        <p>Property management companies and dormant companies, which made up a large part of the &lsquo;Other&rsquo; category in earlier versions (property management companies were 44.0% of active &lsquo;Other&rsquo; organisations in England in version 1.3.2), are withheld from the published files in version 1.4 (see above). Only five such records remain, kept because they are linked to another register, so they are not shown as separate rows. The residual &lsquo;Other Company Limited By Guarantee&rsquo; category is now the largest subtype of &lsquo;Other&rsquo; in every column, and accounts for 65&ndash;71% of removed &lsquo;Other&rsquo; organisations in every country.</p>
+
+        <div style="margin: 24px 0; overflow-x: auto;">
+          <table style="min-width: 700px;">
+            <thead>
+              <tr>
+                <th colspan="9" style="text-align: center; font-family: 'Lora', Georgia, serif; font-size: 1.1em; background: #1A6B7C; color: #fff;">Table 1: Civil society organisations by type, country, and status</th>
+              </tr>
+              <tr>
+                <th colspan="9" style="text-align: center; font-size: 0.88em; font-weight: 400; background: #1A6B7C; color: rgba(255,255,255,0.85); border-bottom: 2px solid #1A6B7C;">Panel A: column percentages within each status-country group. Panel B: column percentages within the &lsquo;Other&rsquo; category.</th>
+              </tr>
+              <tr>
+                <th rowspan="2"></th>
+                <th colspan="4" style="text-align: center; border-bottom: 1px solid #dde4ea;">Active</th>
+                <th colspan="4" style="text-align: center; border-left: 2px solid #dde4ea; border-bottom: 1px solid #dde4ea;">Removed</th>
+              </tr>
+              <tr>
+                <th class="numeric">England</th>
+                <th class="numeric">N.&nbsp;Ireland</th>
+                <th class="numeric">Scotland</th>
+                <th class="numeric">Wales</th>
+                <th class="numeric" style="border-left: 2px solid #dde4ea;">England</th>
+                <th class="numeric">N.&nbsp;Ireland</th>
+                <th class="numeric">Scotland</th>
+                <th class="numeric">Wales</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="9" style="font-weight: 700; background: #e6eff4; color: #1A6B7C; padding: 6px 14px;">Panel A: Organisation type</td>
+              </tr>
+              <tr>
+                <td>Community Interest Company</td>
+                <td class="numeric">13.8%</td>
+                <td class="numeric">6.5%</td>
+                <td class="numeric">7.0%</td>
+                <td class="numeric">12.8%</td>
+                <td class="numeric" style="border-left: 2px solid #dde4ea;">9.9%</td>
+                <td class="numeric">14.2%</td>
+                <td class="numeric">6.5%</td>
+                <td class="numeric">9.1%</td>
+              </tr>
+              <tr>
+                <td>Charity</td>
+                <td class="numeric">60.5%</td>
+                <td class="numeric">75.9%</td>
+                <td class="numeric">79.6%</td>
+                <td class="numeric">59.9%</td>
+                <td class="numeric" style="border-left: 2px solid #dde4ea;">50.1%</td>
+                <td class="numeric">35.2%</td>
+                <td class="numeric">73.3%</td>
+                <td class="numeric">56.6%</td>
+              </tr>
+              <tr>
+                <td>Co-operative / Mutual</td>
+                <td class="numeric">3.3%</td>
+                <td class="numeric">4.8%</td>
+                <td class="numeric">2.5%</td>
+                <td class="numeric">5.0%</td>
+                <td class="numeric" style="border-left: 2px solid #dde4ea;">4.3%</td>
+                <td class="numeric">3.0%</td>
+                <td class="numeric">3.3%</td>
+                <td class="numeric">5.3%</td>
+              </tr>
+              <tr>
+                <td>Other</td>
+                <td class="numeric">22.4%</td>
+                <td class="numeric">12.8%</td>
+                <td class="numeric">10.9%</td>
+                <td class="numeric">22.3%</td>
+                <td class="numeric" style="border-left: 2px solid #dde4ea;">35.8%</td>
+                <td class="numeric">47.6%</td>
+                <td class="numeric">16.9%</td>
+                <td class="numeric">29.0%</td>
+              </tr>
+              <tr>
+                <td><em>Organisations (N)</em></td>
+                <td class="numeric"><em>264,743</em></td>
+                <td class="numeric"><em>8,965</em></td>
+                <td class="numeric"><em>28,958</em></td>
+                <td class="numeric"><em>13,487</em></td>
+                <td class="numeric" style="border-left: 2px solid #dde4ea;"><em>302,939</em></td>
+                <td class="numeric"><em>3,775</em></td>
+                <td class="numeric"><em>26,752</em></td>
+                <td class="numeric"><em>14,993</em></td>
+              </tr>
+              <tr>
+                <td colspan="9" style="font-weight: 700; background: #e6eff4; color: #1A6B7C; padding: 6px 14px;">Panel B: Subtypes of &lsquo;Other&rsquo; (% within Other)</td>
+              </tr>
+              <tr>
+                <td>Other Company Limited By Guarantee</td>
+                <td class="numeric">54.9%</td>
+                <td class="numeric">38.4%</td>
+                <td class="numeric">50.7%</td>
+                <td class="numeric">51.2%</td>
+                <td class="numeric" style="border-left: 2px solid #dde4ea;">70.9%</td>
+                <td class="numeric">65.4%</td>
+                <td class="numeric">68.7%</td>
+                <td class="numeric">66.3%</td>
+              </tr>
+              <tr>
+                <td>Education Institution</td>
+                <td class="numeric">13.1%</td>
+                <td class="numeric">14.7%</td>
+                <td class="numeric">9.7%</td>
+                <td class="numeric">8.4%</td>
+                <td class="numeric" style="border-left: 2px solid #dde4ea;">9.9%</td>
+                <td class="numeric">8.3%</td>
+                <td class="numeric">6.4%</td>
+                <td class="numeric">9.1%</td>
+              </tr>
+              <tr>
+                <td>Sports Club</td>
+                <td class="numeric">9.5%</td>
+                <td class="numeric">18.9%</td>
+                <td class="numeric">14.1%</td>
+                <td class="numeric">21.5%</td>
+                <td class="numeric" style="border-left: 2px solid #dde4ea;">2.8%</td>
+                <td class="numeric">5.5%</td>
+                <td class="numeric">5.4%</td>
+                <td class="numeric">5.5%</td>
+              </tr>
+              <tr>
+                <td>Arts Organisation</td>
+                <td class="numeric">4.1%</td>
+                <td class="numeric">6.5%</td>
+                <td class="numeric">7.0%</td>
+                <td class="numeric">5.9%</td>
+                <td class="numeric" style="border-left: 2px solid #dde4ea;">3.5%</td>
+                <td class="numeric">5.6%</td>
+                <td class="numeric">6.4%</td>
+                <td class="numeric">5.4%</td>
+              </tr>
+              <tr>
+                <td>Membership Organisation</td>
+                <td class="numeric">5.6%</td>
+                <td class="numeric">7.2%</td>
+                <td class="numeric">7.7%</td>
+                <td class="numeric">5.0%</td>
+                <td class="numeric" style="border-left: 2px solid #dde4ea;">2.6%</td>
+                <td class="numeric">3.7%</td>
+                <td class="numeric">4.6%</td>
+                <td class="numeric">3.3%</td>
+              </tr>
+              <tr>
+                <td>Social Services Organisation</td>
+                <td class="numeric">3.2%</td>
+                <td class="numeric">3.6%</td>
+                <td class="numeric">2.1%</td>
+                <td class="numeric">2.3%</td>
+                <td class="numeric" style="border-left: 2px solid #dde4ea;">3.7%</td>
+                <td class="numeric">3.8%</td>
+                <td class="numeric">2.1%</td>
+                <td class="numeric">3.3%</td>
+              </tr>
+              <tr>
+                <td>Health Organisation</td>
+                <td class="numeric">2.6%</td>
+                <td class="numeric">2.4%</td>
+                <td class="numeric">2.3%</td>
+                <td class="numeric">2.1%</td>
+                <td class="numeric" style="border-left: 2px solid #dde4ea;">3.1%</td>
+                <td class="numeric">4.1%</td>
+                <td class="numeric">3.6%</td>
+                <td class="numeric">3.8%</td>
+              </tr>
+              <tr>
+                <td>Religious Organisation</td>
+                <td class="numeric">2.8%</td>
+                <td class="numeric">4.6%</td>
+                <td class="numeric">1.8%</td>
+                <td class="numeric">1.1%</td>
+                <td class="numeric" style="border-left: 2px solid #dde4ea;">2.2%</td>
+                <td class="numeric">2.6%</td>
+                <td class="numeric">1.3%</td>
+                <td class="numeric">1.0%</td>
+              </tr>
+              <tr>
+                <td>Professional / Trade Body</td>
+                <td class="numeric">4.0%</td>
+                <td class="numeric">3.7%</td>
+                <td class="numeric">4.5%</td>
+                <td class="numeric">2.4%</td>
+                <td class="numeric" style="border-left: 2px solid #dde4ea;">1.2%</td>
+                <td class="numeric">0.8%</td>
+                <td class="numeric">1.3%</td>
+                <td class="numeric">2.3%</td>
+              </tr>
+              <tr>
+                <td>Housing Association</td>
+                <td class="numeric">0.1%</td>
+                <td class="numeric">0.1%</td>
+                <td class="numeric">0.1%</td>
+                <td class="numeric">0.0%</td>
+                <td class="numeric" style="border-left: 2px solid #dde4ea;">0.1%</td>
+                <td class="numeric">0.0%</td>
+                <td class="numeric">0.1%</td>
+                <td class="numeric">0.0%</td>
+              </tr>
+              <tr>
+                <td><em>&lsquo;Other&rsquo; organisations (N)</em></td>
+                <td class="numeric"><em>59,221</em></td>
+                <td class="numeric"><em>1,144</em></td>
+                <td class="numeric"><em>3,156</em></td>
+                <td class="numeric"><em>3,005</em></td>
+                <td class="numeric" style="border-left: 2px solid #dde4ea;"><em>108,332</em></td>
+                <td class="numeric"><em>1,797</em></td>
+                <td class="numeric"><em>4,518</em></td>
+                <td class="numeric"><em>4,341</em></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="9" style="font-size: 0.85em; color: #5A7A8A; padding: 8px 14px; border-top: 2px solid #1A6B7C;">Source: UK Civil Society Organisation Register v1.4. Country is assigned from the registered-address postcode via the National Statistics Postcode Lookup; organisations without a mappable UK postcode (around 7% of records, including most housing-regulator records) are excluded from this table. Subtype labels are the values of the <code>cso_subtype</code> field. Property management and dormant companies are withheld from version 1.4 (see Records Withheld from Version 1.4 above); the five that remain round to 0.0% in every column and are not shown as separate rows.</td>
+              </tr>
+            </tfoot>
+          </table>
         </div>
 
         <h3>Community Interest Companies</h3>
 
-        <p>Of the 780,314 organisations in the register, 78,595 (10.1%) are flagged as Community Interest Companies. The <code>is_cic</code> field provides a direct way to filter for this subset.</p>
+        <p>Of the 716,228 organisations in the register, 78,155 (10.9%) are flagged as Community Interest Companies. The <code>is_cic</code> field provides a direct way to filter for this subset.</p>
 
         <h3>Companies House Company Types</h3>
 
-        <p>Organisations sourced from Companies House are filtered to include only civil-society-relevant company types. The included types and their approximate counts are:</p>
+        <p>Organisations sourced from Companies House are filtered to include only civil-society-relevant company types. The included types are:</p>
 
-        <table>
-          <thead>
-            <tr>
-              <th>Company Type</th>
-              <th class="numeric">Approximate Count</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Company Limited by Guarantee</td>
-              <td class="numeric">436,900</td>
-            </tr>
-            <tr>
-              <td>Community Interest Company</td>
-              <td class="numeric">93,200</td>
-            </tr>
-            <tr>
-              <td>Charitable Incorporated Organisation</td>
-              <td class="numeric">38,300</td>
-            </tr>
-            <tr>
-              <td>Registered Society</td>
-              <td class="numeric">11,000</td>
-            </tr>
-            <tr>
-              <td>Scottish Charitable Incorporated Organisation</td>
-              <td class="numeric">7,000</td>
-            </tr>
-            <tr>
-              <td>Industrial and Provident Society</td>
-              <td class="numeric">160</td>
-            </tr>
-          </tbody>
-        </table>
+        <ul>
+          <li>Company Limited by Guarantee</li>
+          <li>Community Interest Company</li>
+          <li>Charitable Incorporated Organisation</li>
+          <li>Registered Society</li>
+          <li>Scottish Charitable Incorporated Organisation</li>
+          <li>Industrial and Provident Society</li>
+        </ul>
 
         <p>Excluded company types include Private Limited Companies, Public Limited Companies, Limited Partnerships, and other company forms that are not typically associated with the civil society sector. The full inclusion and exclusion criteria are listed in <a href="#company-type-inclusion">Section A4</a>.</p>
       </div>
@@ -1976,7 +2041,7 @@ body.high-contrast .figure-caption {
             <tr>
               <td><code>GB-NIC-</code></td>
               <td>Charity Commission for Northern Ireland</td>
-              <td><code>GB-NIC-100001</code></td>
+              <td><code>GB-NIC-100002</code></td>
             </tr>
             <tr>
               <td><code>GB-COH-</code></td>
@@ -1986,7 +2051,7 @@ body.high-contrast .figure-caption {
             <tr>
               <td><code>GB-COOP-</code></td>
               <td>Co-operatives UK</td>
-              <td><code>GB-COOP-1234</code></td>
+              <td><code>GB-COOP-R020362</code></td>
             </tr>
             <tr>
               <td><code>GB-MPR-</code></td>
@@ -2025,7 +2090,7 @@ body.high-contrast .figure-caption {
       <div class="section level1">
         <h1>6. Data Sources</h1>
 
-        <p>The register draws on open data from ten UK regulatory bodies. The table below lists each source and its URL.</p>
+        <p>The register draws on open data from ten UK registers and lists. The table below lists each source and its URL.</p>
 
         <table>
           <thead>
@@ -2078,7 +2143,7 @@ body.high-contrast .figure-caption {
           </tbody>
         </table>
 
-        <p>The first eight sources in the table above contribute primary records to the spine. The Care Inspectorate Scotland and Care Quality Commission contribute only to the matches file &mdash; they are used to link organisations to existing spine records but do not add new organisations to the register.</p>
+        <p>The first eight sources in the table above contribute main records to the spine. The Care Inspectorate Scotland and Care Quality Commission contribute only to the matches file &mdash; they are used to link organisations to existing main records but do not add new organisations to the register.</p>
 
         <p>From v1.3 the Northern Ireland register&rsquo;s company-number column is read as well as its names, addresses and dates. The Charity Commission for Northern Ireland publishes the Companies House number of each charity that is also a registered company; earlier releases discarded it, so Northern Irish charities could only be linked to their companies through a small set of numbers inherited from a 2024 snapshot. These numbers are self-reported by charities and a small proportion (around 0.3%) name a different company; values that cannot be company numbers, and two verified misdeclarations, are excluded.</p>
       </div>
@@ -2090,28 +2155,29 @@ body.high-contrast .figure-caption {
         <ul>
           <li><strong>Scope.</strong> The register covers formally registered organisations only. Unregistered voluntary groups, informal associations, and community groups that do not appear on any regulatory register are not included.</li>
 
-          <li><strong>Coverage by jurisdiction.</strong> Coverage varies between jurisdictions. The CCNI register was established more recently than its counterparts in England, Wales, and Scotland, so the Northern Ireland data has less historical depth. CCNI also does not provide removal dates for deregistered charities. From version 1.3, Northern Irish charities are linked to their Companies House records using the charity regulator&rsquo;s own company-number field and, where no number is published, an exact name match. Northern Ireland links made by name alone agree with the company&rsquo;s registered postcode about 52% of the time, against about 78% for links confirmed by a company number &mdash; much of the difference reflects companies registered at an accountant&rsquo;s or solicitor&rsquo;s address rather than the charity&rsquo;s own.</li>
+          <li><strong>Coverage by jurisdiction.</strong> Coverage varies between jurisdictions. The CCNI register was established more recently than its counterparts in England, Wales, and Scotland, so the Northern Ireland data has less historical depth. The CCNI register download does not include removal dates; the register takes them from each removed charity&rsquo;s page on the CCNI website (1,312 of the 8,339 Northern Ireland charity main records have a removal date). From version 1.3, Northern Irish charities are linked to their Companies House records using the charity regulator&rsquo;s own company-number field and, where no number is published, an exact name match. In version 1.3, Northern Ireland links made by name alone agreed with the company&rsquo;s registered postcode about 52% of the time, against about 78% for links confirmed by a company number (these figures have not been recalculated for version 1.4) &mdash; much of the difference reflects companies registered at an accountant&rsquo;s or solicitor&rsquo;s address rather than the charity&rsquo;s own.</li>
 
-          <li><strong>Missing data.</strong> Some fields are incomplete. Approximately 13,200 CCEW charity records lack address information (most were removed before 1997). Around 1,800 OSCR records lack organisation names and addresses. The <code>city</code> field is frequently blank across all sources.</li>
+          <li><strong>Missing data.</strong> Some fields are incomplete. Approximately 13,600 CCEW main records lack address information (most were removed before 1997). Five main records have no name. Eight main records have a removal date earlier than their registration date. Some registration dates are placeholders rather than real dates: 82 main records show 01/01/1900 and 448 show 01/01/1981; treat these as missing. The <code>city</code> field is blank for 63% of main records.</li>
 
-          <li><strong>Multiple dates.</strong> A small proportion of CCEW records (3.6%) have more than one registration date. This can arise from data entry corrections, organisations that were removed and re-registered, or merged charities. The spine records the earliest registration date; the removal date follows the newest authoritative source record (see the Current status note below), with other date variants retained in the supplementary file.</li>
+          <li><strong>Multiple dates.</strong> In version 1.3.2, a small proportion of CCEW records (3.6%) had more than one registration date; the figure has not been recalculated for version 1.4. This can arise from data entry corrections, organisations that were removed and re-registered, or merged charities. The spine file records the earliest registration date; the removal date follows the newest authoritative source record (see the Current status note below), with other date variants retained in the supplementary file.</li>
 
-          <li><strong>Registration dates are the earliest across linked records.</strong> Where an organisation is linked across registers, the spine records the earliest registration or incorporation date found. A charity linked to an older company therefore shows the company&rsquo;s incorporation date, not the date it was entered on the charity register. This is most visible for Northern Ireland in this release, where charity&ndash;company links have increased sharply; use the source register&rsquo;s own extract where the charity registration date specifically is required.</li>
+          <li><strong>Registration dates are the earliest across linked records.</strong> Where an organisation is linked across registers, the spine file records the earliest registration or incorporation date found. A charity linked to an older company therefore shows the company&rsquo;s incorporation date, not the date it was entered on the charity register. The new links in version 1.4 changed <code>registerdate</code> for 2,201 organisations, mainly charities newly linked to an older company, so expect differences when comparing organisations&rsquo; ages across releases. This is most visible for Northern Ireland in this release, where charity&ndash;company links have increased sharply; use the source register&rsquo;s own extract where the charity registration date specifically is required.</li>
 
-          <li><strong>Removal dates for co-operatives and mutuals.</strong> From version 1.3.1 the FCA Mutuals Public Register is treated as the authority for when a society ended. Where the FCA records a deregistration date, the society is shown as removed even if a linked record in another register still looks live &mdash; its Companies House entry, a Co-operatives UK entry, or a housing or care regulator entry. Companies House holds registered societies only as copies of the FCA register and never records a dissolution date for them; Co-operatives UK records dissolutions only occasionally; and the register takes no removal dates at all from the Social Housing England, Scottish Housing Regulator and Care Inspectorate Scotland files. The removal date is normally the FCA deregistration date; where a linked record was removed later, the later date is used (one society in this release). There is one exception to the rule: a society linked to an ordinary Companies House company stays active, because that usually means the society converted into a company that continues (15 societies in this release). A society that has been absorbed into a charity follows the charity&rsquo;s status instead, as does any organisation whose lead record comes from a higher-precedence register (44 FCA-deregistered societies are held within charities that are still registered).
-          <br><br>How far the rule can be checked depends on what Companies House records for the society. For 647 of the 1,510 societies whose removal date was corrected in version 1.3.1, most of them deregistered from 2023 onwards, Companies House&rsquo;s own record confirms the closure: its status is &ldquo;Converted / Closed&rdquo; (or, in one case, in liquidation) when checked through the Companies House API on 23 September 2026. The Companies House website displays this status for records of type Industrial and Provident Society but not for records of type Registered Society. For 801 societies, most of them deregistered in 2022 and 2023, the Companies House record still reports the society as active or gives no status, and a further 62 have no Companies House record. For these 863 societies the FCA date is probably correct, but it cannot be verified without searching websites and archives society by society, and some organisations may carry on in another form: Mossley Hill Royal British Legion Club Limited, deregistered by the FCA in January 2023, is still listed as a branch on the Royal British Legion&rsquo;s website. Societies the FCA marks as deregistered without giving a date (430 in the July 2026 file) keep a blank <code>removeddate</code>.</li>
+          <li><strong>Removal dates for co-operatives and mutuals.</strong> From version 1.3.1 the FCA Mutuals Public Register is treated as the authority for when a society ended. Where the FCA records a deregistration date, the society is shown as removed even if a linked record in another register still looks live &mdash; its Companies House entry, a Co-operatives UK entry, or a housing or care regulator entry. Companies House holds registered societies only as copies of the FCA register and never records a dissolution date for them; Co-operatives UK records dissolutions only occasionally; and the register takes no removal dates at all from the Social Housing England, Scottish Housing Regulator and Care Inspectorate Scotland files. The removal date is normally the FCA deregistration date; where a linked record was removed later, the later date is used (one society in version 1.3.2). There is one exception to the rule: a society linked to an ordinary Companies House company stays active, because that usually means the society converted into a company that continues (15 societies in version 1.3.2). A society that has been absorbed into a charity follows the charity&rsquo;s status instead, as does any organisation whose main record comes from a higher-precedence register (in version 1.3.2, 44 FCA-deregistered societies were held within charities that were still registered). The counts in this paragraph were calculated for version 1.3.2 and have not been recalculated for version 1.4. How far the FCA dates can be checked against Companies House is set out in <a href="#society-removal-checks">Annex A3</a>. Societies the FCA marks as deregistered without giving a date (430 in the July 2026 file) keep a blank <code>removeddate</code>.</li>
 
           <li><strong>Registered societies on Companies House.</strong> From version 1.3.2 a Companies House society record is linked to its FCA society on the society number alone (see Annex A3). Names are not compared, so a wrongly recorded number on either register would link two different societies. Only the <code>IP</code> and <code>RS</code> formats are read, so Companies House society records with other prefixes (<code>SP</code>, <code>NP</code> and the rest), or with no counterpart in the July 2026 FCA file, remain separate organisations. Companies House also gives many society records a placeholder incorporation date &mdash; 1 January 1981 (about a quarter of them) or 1 January 1900 &mdash; that does not record when the society was registered. From version 1.3.2 these dates no longer override a real registration date from another register, but an organisation with no other registration date keeps the placeholder, so a <code>registerdate</code> of 01/01/1900 or 01/01/1981 on a society should be read as unknown.</li>
 
-          <li><strong>Matching limitations.</strong> The deduplication algorithm identifies most cross-register duplicates but cannot guarantee perfect recall. Some genuine duplicates may remain unlinked (false negatives), particularly where organisation names differ substantially between registers or where no company number link exists. Conversely, a small number of false positive matches are possible where two genuinely distinct organisations share a normalised name. Two organisations that are the same body but recorded under slightly different legal-form wording may still be held apart: Clyde Valley Housing Association appears as both a Scottish charity and a Mutuals Public Register society because one record says &ldquo;Ltd&rdquo; and the other &ldquo;Limited&rdquo;.</li>
+          <li><strong>Matching limitations.</strong> The deduplication algorithm identifies most cross-register duplicates but cannot guarantee perfect recall. Some genuine duplicates may remain unlinked (false negatives), particularly where organisation names differ substantially between registers or where no company number link exists. Conversely, a small number of false positive matches are possible where two genuinely distinct organisations share a normalised name. Two organisations that are the same body but recorded under slightly different legal-form wording may still be held apart: Clyde Valley Housing Association appears as both a Scottish charity and a Mutuals Public Register society because one record says &ldquo;Ltd&rdquo; and the other &ldquo;Limited&rdquo;. Some identifiers in the matches file are linked to more than one organisation: 540 in this release (590 in version 1.3.2). Most are care-provider IDs (185), company numbers (144), Scottish charity numbers (117) and English housing-provider IDs (66), linked by name-matching rules. When you look an identifier up, check whether it returns more than one <code>uid</code> before relying on the link.</li>
 
-          <li><strong>Point-in-time snapshot.</strong> The register reflects data as available at the time of construction. Organisations registered or removed after the data download dates will not be captured. The current release is built from the same source downloads as version 1.2 &mdash; register data downloaded through July 2026, plus historical register content carried forward from earlier releases &mdash; and differs from it only in how records are matched to one another, in how removal dates are set for FCA-registered societies (from version 1.3.1) and in how placeholder registration dates on Companies House society records are treated (from version 1.3.2) (see the changelog).</li>
+          <li><strong>Records withheld from publication.</strong> From version 1.4 dormant companies, property management companies and numbered shelf companies are built but not published (see <a href="#withheld-records">Section 4</a>). Users who need these records, for example to study residents&rsquo; management companies, should use version 1.3.2. Five records linked to another register keep the subtypes Dormant Company (2) or Property Management Company (3) and remain in the release.</li>
+
+          <li><strong>Point-in-time snapshot.</strong> Version 1.4 uses register downloads made up to July 2026, the same data as versions 1.2 to 1.3.2, plus historical content carried forward from earlier releases. Organisations registered or removed after July 2026 are not included. The releases since 1.2 differ only in how records are linked, classified and published (see the changelog).</li>
 
           <li><strong>Postcodes and geography.</strong> To link organisations to geographic areas (Local Authority, region, country), the postcode field can be joined to the National Statistics Postcode Lookup (NSPL). However, not all organisations have a valid postcode in the register.</li>
         </ul>
 
         <div class="callout callout-warning">
-          <p><strong>Current status:</strong> An organisation&rsquo;s current status is controlled by the newest authoritative record for it. Where an organisation appears in several registers, the most recently updated authoritative source decides whether it is active; removal dates from older, superseded records are kept in the supplementary file rather than in the spine. In particular, for English and Welsh Charitable Incorporated Organisations that also hold a <code>CE</code>-prefix Companies House record, the newer CCEW status takes precedence over older Companies House bulk data; and from version 1.3.1 a society that the FCA Mutuals Public Register has deregistered is shown as removed whatever its other linked records show, unless it is linked to an ordinary Companies House company (see &ldquo;Removal dates for co-operatives and mutuals&rdquo; above). A blank <code>removeddate</code> means the organisation is active according to its newest authoritative source; in a small number of cases it may reflect missing data, so cross-referencing with the original register is recommended for definitive status checks.</p>
+          <p id="current-status"><strong>Current status:</strong> An organisation&rsquo;s current status is controlled by the newest authoritative record for it. Where an organisation appears in several registers, the most recently updated authoritative source decides whether it is active; removal dates from older, superseded records are kept in the supplementary file rather than in the spine. In particular, for English and Welsh Charitable Incorporated Organisations that also hold a <code>CE</code>-prefix Companies House record, the newer CCEW status takes precedence over older Companies House bulk data; and from version 1.3.1 a society that the FCA Mutuals Public Register has deregistered is shown as removed whatever its other linked records show, unless it is linked to an ordinary Companies House company (see &ldquo;Removal dates for co-operatives and mutuals&rdquo; above). A blank <code>removeddate</code> means the organisation is active according to its newest authoritative source; in a small number of cases it may reflect missing data, so cross-referencing with the original register is recommended for definitive status checks.</p>
         </div>
       </div>
 
@@ -2145,7 +2211,7 @@ body.high-contrast .figure-caption {
         <h3>Suggested Citation</h3>
 
         <blockquote>
-          McDonnell et al. (2026). <em>UK Civil Society Organisation Register</em>. UK Third and Civil Society Sector Database. Available at: <a href="https://uk-third-sector-database.github.io/data/">https://uk-third-sector-database.github.io/data/</a>. Licensed under CC BY 4.0.
+          McDonnell et al. (2026). <em>UK Civil Society Organisation Register</em>, version 1.4 (December 2026). UK Third and Civil Society Sector Database. Available at: <a href="https://uk-third-sector-database.github.io/data/">https://uk-third-sector-database.github.io/data/</a>. Licensed under CC BY 4.0.
         </blockquote>
 
         <p>If you would like to learn more about this dataset and how it can be applied to your project or research programme, please contact <a href="mailto:research@brawdata.com">research@brawdata.com</a>.</p>
@@ -2165,6 +2231,58 @@ body.high-contrast .figure-caption {
           </thead>
           <tbody>
             <tr>
+              <td>1.4</td>
+              <td>December 2026</td>
+              <td>Built from the same July 2026 source data as version 1.3.2. Six items.
+              <strong>(1) Records withheld.</strong> Dormant companies
+              (5,643), property management companies
+              (55,773) and numbered shelf companies
+              (161 in 10 batches)
+              are no longer published: 61,566 records in all, with their
+              supplementary, match and SIC rows. A record linked to another register is never
+              withheld; five such records keep the subtype Dormant Company (2) or Property
+              Management Company (3) (see Section 4). The three groups sum to more than the
+              total because 11 records are both a shelf company and dormant or property
+              management.
+              <strong>(2) Five new link rules.</strong> Five new match types combine records that
+              were previously held as two organisations:
+              <code>companyid - accounts regex</code> (1,853 links; company
+              number stated in the charity&rsquo;s accounts),
+              <code>cic converted to cio</code> (405),
+              <code>name - trustee company</code> (113),
+              <code>name - coop</code> (18) and
+              <code>charity and company numbers - cqc</code> (12); see Annex A3.
+              <strong>(3) Choice of main record among linked charities.</strong> Where charities
+              are linked by a chain of mergers, the final recipient is the main record (the main
+              record moved to the final recipient in 8 merger chains, and 41 companies followed
+              their charity there). Among charities linked through Find That Charity, one that is
+              still registered is the main record over one that has been removed, and where both
+              are still registered an incorporated charity is the main record over an
+              unincorporated one (this changed the main record in 15 groups, covering 62
+              records). These rules restore, for example, Homeless Oxfordshire
+              (<code>GB-CHC-297806</code>) as an organisation in its own right; it had been held
+              under a removed charity.
+              <strong>(4) Data corrections.</strong> Company numbers published on the July 2026
+              Charity Commission register now take precedence over older recorded numbers (86
+              company numbers removed from Charity Commission records; these are not rows of the
+              matches file). One correction to the Find That Charity lookup is applied, affecting
+              2 links. 4,041 organisations with no postcode on their main record now take one
+              from their own supplementary records.
+              <strong>(5) Classification.</strong> Type and subtype now reflect every register
+              on which an organisation appears: 1,123 organisations move
+              from Other to Co-operative / Mutual and 26 to Housing
+              Association. Community land trusts and residents&rsquo;, tenants&rsquo; and community
+              associations are never classed as Property Management Company and are therefore
+              published (1,653 records that would otherwise have been withheld: 1,648 associations
+              and 5 community land trusts); those reporting themselves as dormant (SIC code 99999)
+              stay withheld under the dormant rule.
+              <strong>(6) Totals.</strong>
+              716,228 organisations (330,149 active,
+              386,079 removed); 143,148 match rows;
+              1,094,501 supplementary rows; 411,010 SIC
+              rows. See &ldquo;Comparing with Version 1.3.2&rdquo; below.</td>
+            </tr>
+            <tr>
               <td>1.3.2</td>
               <td>October 2026</td>
               <td>Correction for registered societies held twice, on the same July 2026 source
@@ -2176,7 +2294,7 @@ body.high-contrast .figure-caption {
               Charity lookup listed the pair. A new match type
               <code>society number - companies house</code> (901 links) now links a Companies
               House society record with an <code>IP</code> or <code>RS</code> number to the FCA
-              society with the same number, on the number alone; the FCA record is the primary
+              society with the same number, on the number alone; the FCA record is the main
               record (see Annex A3, &ldquo;Matching Registered Societies by Society
               Number&rdquo;). Consequences: the register holds 862 fewer rows, and every one of
               them is a record folded into an organisation that is still present &mdash; 857
@@ -2259,7 +2377,7 @@ body.high-contrast .figure-caption {
               or the co-operative fix. No organisation is lost: the names and addresses of the
               absorbed records are retained in the supplementary file, and their identifiers
               remain in the matches file. Registration dates move earlier for 1,604
-              organisations, because the spine records the earliest date across linked records
+              organisations, because the spine file records the earliest date across linked records
               and many charities are now linked to an older company. 43 organisations are shown
               as active again, because status follows the newest authoritative record once the
               records are linked. Two Northern Ireland charities are now classified as
@@ -2297,13 +2415,13 @@ body.high-contrast .figure-caption {
               date comparison, address truncation and same-name over-merging. Current status is now
               controlled by the newest authoritative source record, correcting organisations that were
               wrongly shown as removed on the basis of stale historical snapshots. The build is fully
-              deterministic: two complete builds under different hash seeds produce byte-identical
-              output, and the release was accepted only after that cross-seed check. The subtype
+              repeatable: two complete builds produce identical files, and the release was
+              accepted only after that check. The subtype
               classifier was corrected to apply its rules in a documented first-match priority order,
               with name-based rules applied even when no usable five-digit SIC code exists; relative to
               the interim July candidate this changes <code>cso_subtype</code> for 14,687 organisations
               (no <code>cso_type</code> changes) and introduces the Professional / Trade Body subtype.
-              The SIC file is reissued in an atomic format &mdash; exactly one four- or five-digit code
+              The SIC file is reissued with one code per row &mdash; exactly one four- or five-digit code
               per row, remapped to the final spine UID. Historical name/address variants from v1.0 that
               current register downloads no longer publish are carried forward into the supplementary
               file; redundant company-number match rows that merely restated an existing link with
@@ -2329,6 +2447,10 @@ body.high-contrast .figure-caption {
             </tr>
           </tbody>
         </table>
+
+        <h3 id="comparing-with-v132">Comparing with Version 1.3.2</h3>
+
+        <p>Version 1.4 has 64,086 fewer organisations than version 1.3.2. 61,566 are withheld (<a href="#withheld-records">Section 4</a>). 2,543 are now held inside another organisation because of new links, and 23 charities became organisations in their own right (for example Dogs Trust, where GB-CHC-1167663 replaces GB-CHC-227523 as the main record). Nearly all of the fall in active organisations (&minus;51,578) is the withheld property management and dormant companies, so trends in active &lsquo;Other&rsquo; organisations should not be compared across these releases without removing those subtypes from version 1.3.2. The CIC count falls by 440, mainly because 405 CICs that converted to CIOs are now combined with their CIO. Registration dates changed for 2,201 organisations and removal dates for 465 (36 are active again). An identifier that was a main record in version 1.3.2 but is not one now can be traced through the matches file (<a href="#using-the-files">Section 3.5</a>); a withheld identifier will not be found in any v1.4 file.</p>
       </div>
 
       <!-- ============================================================
@@ -2344,19 +2466,19 @@ body.high-contrast .figure-caption {
         <ol>
           <li>Identifies the primary name and address for each organisation (choosing the most recent where multiple iterations exist)</li>
           <li>Stores alternative names, addresses, and dates in the supplementary file</li>
-          <li>Normalises names by removing leading/trailing spaces, collapsing consecutive internal spaces, and converting to uppercase</li>
+          <li>Normalises names by converting to uppercase, removing punctuation, replacing &ldquo;&amp;&rdquo; with &ldquo;AND&rdquo;, and removing leading, trailing and repeated spaces (for example &ldquo;ST JOHN&rsquo;S SCHOOL &amp; COLLEGE&rdquo; becomes &ldquo;ST JOHNS SCHOOL AND COLLEGE&rdquo;)</li>
           <li>Normalises addresses by concatenating address lines and the postcode into a single string</li>
           <li>Converts all dates to <code>dd/mm/yyyy</code> format</li>
         </ol>
 
-        <p>The eight primary sources are then combined into a single dataset. Organisations already present from a higher-precedence source are not duplicated; instead, any additional data is stored in the supplementary file. The project source code is available on <a href="https://github.com/uk-third-sector-database/tso-database-builder" target="_blank">GitHub</a>.</p>
+        <p>The eight registers that supply main records are then combined into a single dataset. Organisations already present from a higher-precedence source are not duplicated; instead, any additional data is stored in the supplementary file. The project source code is available on <a href="https://github.com/uk-third-sector-database/tso-database-builder" target="_blank">GitHub</a>.</p>
       </div>
 
       <!-- Section A2: Source Precedence -->
       <div class="section level1" id="source-precedence">
         <h1>A2. Source Precedence</h1>
 
-        <p>When an organisation appears in multiple registers, the register with the highest precedence supplies the primary record (UID, name, address, dates) for the spine file. The precedence order is:</p>
+        <p>When an organisation appears in multiple registers, the register with the highest precedence supplies the main record (UID, name, address, dates) for the spine file. The precedence order is:</p>
 
         <table>
           <thead>
@@ -2436,13 +2558,13 @@ body.high-contrast .figure-caption {
           <li>CCEW charity records are matched to Companies House records via the company number</li>
           <li>OSCR records with a company identifier are matched to Companies House records</li>
           <li>Co-operatives UK records with a &ldquo;Registered Number&rdquo; are matched to the Mutuals Public Register or to Companies House. From v1.3 this rule requires the counterpart actually to hold that number as a Companies House or Mutuals record; previously a charity number in the same format (Scottish charity and company numbers are both <code>SC</code> followed by six digits) could be matched by mistake</li>
-          <li>Where two CCEW charities share the same company number, they are linked as duplicates</li>
+          <li>Where two records (usually two CCEW charities) carry the same company number, the shared number is recorded with match type <code>companyid - companyid</code>. The two are <strong>not</strong> combined, because one company number on two charity records is often a data-entry error or a related body. These rows always have a blank <code>uid</code></li>
           <li>From v1.3, the Charity Commission for Northern Ireland&rsquo;s own company-number field is used in the same way, linking Northern Irish charities to their <code>NI</code>-prefixed Companies House records</li>
         </ul>
 
         <h3>Matching Registered Societies by Society Number</h3>
 
-        <p>A registered society (a co-operative or community benefit society) is registered with the FCA, and Companies House keeps a copy of its record under the same society number written in Companies House&rsquo;s own format. From v1.3.2 a Companies House society record is linked to the FCA Mutuals Public Register society whose number it carries, with match type <code>society number - companies house</code>. Three Companies House formats are read, with leading zeros dropped: <code>IP</code> followed by digits and <code>R</code> (<code>IP27793R</code> is FCA society <code>27793R</code>), <code>IP</code> followed by six digits (<code>IP032442</code> is <code>32442R</code>), and <code>RS</code> followed by digits (<code>RS009808</code> is <code>9808</code>). Other society prefixes (<code>SP</code>, <code>NP</code> and the rest) are not read. The link rests on the number alone and names are not compared, because the two copies often differ only by a typing error or a later change of name. The FCA record is the primary record, since it carries the society&rsquo;s type, address and removal date; the Companies House record&rsquo;s name, address and dates move to the supplementary file. Two safeguards apply. The rule is not used when the Find That Charity lookup already links the Companies House record to an FCA society, because some older <code>RS</code> numbers correspond to a different FCA number form (<code>RS009788</code> is FCA society <code>9788R</code>, not <code>9788</code>). Nor is it used when the Companies House record was registered after the FCA society was removed, because a society number can later be given to an unrelated society. Links in the Find That Charity and historic OSCR lookups that name a Companies House record folded in this way are followed to the organisation that now holds it, and a name carried only by such a record is not used by the housing-register name rule. In this release the rule folds 857 Companies House society records into their FCA society; its other 44 links record pairs that version 1.3.1 had already combined through a bridging record.</p>
+        <p>A registered society (a co-operative or community benefit society) is registered with the FCA, and Companies House keeps a copy of its record under the same society number written in Companies House&rsquo;s own format. From v1.3.2 a Companies House society record is linked to the FCA Mutuals Public Register society whose number it carries, with match type <code>society number - companies house</code>. Three Companies House formats are read, with leading zeros dropped: <code>IP</code> followed by digits and <code>R</code> (<code>IP27793R</code> is FCA society <code>27793R</code>), <code>IP</code> followed by six digits (<code>IP032442</code> is <code>32442R</code>), and <code>RS</code> followed by digits (<code>RS009808</code> is <code>9808</code>). Other society prefixes (<code>SP</code>, <code>NP</code> and the rest) are not read. The link rests on the number alone and names are not compared, because the two copies often differ only by a typing error or a later change of name. The FCA record is the main record, since it carries the society&rsquo;s type, address and removal date; the Companies House record&rsquo;s name, address and dates move to the supplementary file. Two safeguards apply. The rule is not used when the Find That Charity lookup already links the Companies House record to an FCA society, because some older <code>RS</code> numbers correspond to a different FCA number form (<code>RS009788</code> is FCA society <code>9788R</code>, not <code>9788</code>). Nor is it used when the Companies House record was registered after the FCA society was removed, because a society number can later be given to an unrelated society. Links in the Find That Charity and historic OSCR lookups that name a Companies House record folded in this way are followed to the organisation that now holds it, and a name carried only by such a record is not used by the housing-register name rule. In this release the rule folds 857 Companies House society records into their FCA society; its other 44 links record pairs that version 1.3.1 had already combined through a bridging record.</p>
 
         <h3>Matching by Normalised Name</h3>
 
@@ -2457,24 +2579,39 @@ body.high-contrast .figure-caption {
 
         <h3>Matching via Find That Charity</h3>
 
-        <p>A lookup table provided by <a href="https://findthatcharity.uk/" target="_blank">Find That Charity</a> (David Kane) is used to generate additional matches. These links include historic re-registrations, allowing the dataset to be further deduplicated. This is the most common match type, accounting for 73,307 of the 140,721 total links.</p>
+        <p>A lookup table provided by <a href="https://findthatcharity.uk/" target="_blank">Find That Charity</a> (David Kane) is used to generate additional matches. These links include historic re-registrations, allowing the dataset to be further deduplicated. This is the most common match type, accounting for 73,390 of the 143,148 match rows.</p>
 
         <h3>Consolidating Two Records via a Bridging Record</h3>
 
-        <p>Occasionally a single record matches two organisations that are already in the register under different source registers. From v1.3, where the evidence is strong enough, this is treated as proof that the two are one organisation and they are combined into a single record rather than left as two with a note of shared evidence between them. The combination is deliberately conservative: it applies only when the incoming record matches exactly two organisations, those two come from different registers, both are still independent records, neither link rests only on a shared company number recorded as an association, and either the two organisations carry the same name (allowing for &ldquo;The&rdquo;, &ldquo;Ltd&rdquo; and &ldquo;Limited&rdquo;) or each is identified by a number that a regulator itself publishes. The organisation from the higher-precedence register keeps the UID (see <a href="#source-precedence">Section A2</a>); the other organisation&rsquo;s name, address and dates move to the supplementary file and it appears in the matches file with match type <code>merge via bridge</code>. Care-regulator records alone cannot trigger a combination, because a care provider&rsquo;s return often cites a charity alongside its trustee company or trading subsidiary &mdash; a relationship, not an identity. This release combines 339 pairs of records in this way.</p>
+        <p>Occasionally a single record matches two organisations that are already in the register under different source registers. From v1.3, where the evidence is strong enough, this is treated as proof that the two are one organisation and they are combined into a single record rather than left as two with a note of shared evidence between them. The combination is deliberately conservative: it applies only when the incoming record matches exactly two organisations, those two come from different registers, both are still independent records, neither link rests only on a shared company number recorded as an association, and either the two organisations carry the same name (allowing for &ldquo;The&rdquo;, &ldquo;Ltd&rdquo; and &ldquo;Limited&rdquo;) or each is identified by a number that a regulator itself publishes. The organisation from the higher-precedence register keeps the UID (see <a href="#source-precedence">Section A2</a>); the other organisation&rsquo;s name, address and dates move to the supplementary file and it appears in the matches file with match type <code>merge via bridge</code>. Care-regulator records alone cannot trigger a combination, because a care provider&rsquo;s return often cites a charity alongside its trustee company or trading subsidiary &mdash; a relationship, not an identity. This release combines 375 pairs of records in this way.</p>
 
-        <h3>Determining the Primary Organisation</h3>
+        <h3>Additional Links Introduced in Version 1.4</h3>
 
-        <p>Where a match occurs between organisations from different sources, the higher-precedence source provides the primary record. Where a match occurs between organisations from the <em>same</em> source:</p>
+        <p>Version 1.4 adds five rules that combine two records already in the register. Each is deliberately narrow, and each is recorded under its own match type so that users can include or exclude it.</p>
         <ul>
-          <li>For CCEW matches, the Find That Charity lookup identifies the &ldquo;transferee&rdquo; in a re-registration; the transferee is treated as primary</li>
-          <li>Otherwise, the organisation without a removal date (i.e. still active) is primary; if both have removal dates, the one with the most recent removal date is primary</li>
-          <li>If neither has a removal date, the organisation with the earliest registration date is primary</li>
+          <li><strong>Company number in the charity&rsquo;s accounts</strong> (<code>companyid - accounts regex</code>). For charities with no company link, the text of the charity&rsquo;s filed accounts is searched for a company number. A number is used only when it is on the Companies House register, is stated in specific wording, and belongs to a company whose name closely matches the charity&rsquo;s. Lower-confidence results are not used. Nothing is combined when the company already belongs to another organisation. The charity is the main record.</li>
+          <li><strong>CIC converted to CIO</strong> (<code>cic converted to cio</code>). A Charitable Incorporated Organisation and a company that was a CIC are combined when the names agree and the CIO was registered on the day the company was removed, or within 31 days of it; or, where the names differ, when the dates are the same day, the postcode is shared and Companies House marks the company as converted or closed. The CIO is the main record.</li>
+          <li><strong>Trustee company</strong> (<code>name - trustee company</code>). A company with &ldquo;Trustee&rdquo; in its name is combined with the charity whose name it otherwise carries, where the two share a postcode and the company corresponds to exactly one charity. The charity is the main record.</li>
+          <li><strong>Co-operatives UK name and postcode</strong> (<code>name - coop</code>). A Co-operatives UK record with no link to any other register is combined with a record on another register when the cleaned name and the postcode are identical and the pairing is unique on both sides. The record on the other register is the main record.</li>
+          <li><strong>Charity and company reported together to the CQC</strong> (<code>charity and company numbers - cqc</code>). Where a care provider reports both a charity number and a company number, the two records are combined only if they also share a postcode or a name, and only if the charity is not already linked to a company. Without that support they stay separate, because providers often cite a related body.</li>
+        </ul>
+
+        <h3>Determining the Main Record</h3>
+
+        <p>When records are linked, one becomes the main record. Across registers, a fixed order decides: CCEW, OSCR, CCNI, FCA mutuals, Companies House, Co-operatives UK, then the housing and care registers. Dates and status play no part. Within one register, an active record is preferred to a removed one. Among active records, the most recently registered is preferred, typically the newer CIO, with two exceptions for charities. A charity that received a merger is main (R1). An incorporated charity is preferred to an unincorporated one (R10). Separately, the registration date published for the organisation is the earliest across all its linked records. The removal date is shown only if every linked record is removed (with the exceptions described under <a href="#current-status">Current status</a> in Section 7).</p>
+        <p>The two exceptions for charities in more detail:</p>
+        <ul>
+          <li>For CCEW matches, the Find That Charity lookup identifies the &ldquo;transferee&rdquo; in a re-registration; the transferee is the main record. From v1.4, where transfers recorded in the Register of Mergers form a chain (A into B, B into C), the final recipient is the main record, and a company linked to a transferring charity moves with it to the final recipient</li>
+          <li>From v1.4, among charities linked through Find That Charity, a charity that is still registered is the main record over one that has been removed, even where the removed charity was the recipient of a merger; and where both are still registered, an incorporated charity (one with a company number, or a CIO) is the main record over an unincorporated one. In version 1.4 this rule changed the main record in 15 groups, covering 62 records. Limits: because the rule compares charities on the same register only, nine organisations still have an England and Wales charity as main record over a Scottish charity that may be the continuing body (for example 1001327 over SC039383). Where two linked charities are both active and incorporated, the more recently registered one is the main record (nine pairs, for example 1127990 over 242766). A Scottish CIO cannot count as incorporated, because the build holds no legal-form data from OSCR</li>
         </ul>
 
         <h3>Removal Status Across Linked Records</h3>
 
         <p>An organisation is shown as removed only when every record consolidated into it is removed; its removal date is then the latest removal date among them, and earlier dates are kept in the supplementary file. Two exceptions apply where one register is the authority for the organisation&rsquo;s legal form. A CCEW Charitable Incorporated Organisation is not kept active by its <code>CE</code>-prefix Companies House record. From v1.3.1, a society that the FCA Mutuals Public Register has deregistered is not kept active by any linked record except an ordinary Companies House company: linked Companies House society records (<code>IP</code>, <code>RS</code>, <code>SP</code>, <code>SR</code>, <code>NP</code>, <code>NR</code> and <code>NO</code> numbers), Co-operatives UK records and housing or care regulator records no longer count as evidence that it is still active.</p>
+
+        <h3 id="society-removal-checks">Note: Checking Society Removal Dates Against Companies House</h3>
+
+        <p>How far the rule can be checked depends on what Companies House records for the society. For 647 of the 1,510 societies whose removal date was corrected in version 1.3.1, most of them deregistered from 2023 onwards, Companies House&rsquo;s own record confirms the closure: its status is &ldquo;Converted / Closed&rdquo; (or, in one case, in liquidation) when checked through the Companies House API on 23 September 2026. The Companies House website displays this status for records of type Industrial and Provident Society but not for records of type Registered Society. For 801 societies, most of them deregistered in 2022 and 2023, the Companies House record still reports the society as active or gives no status, and a further 62 have no Companies House record. For these 863 societies the FCA date is probably correct, but it cannot be verified without searching websites and archives society by society, and some organisations may carry on in another form: Mossley Hill Royal British Legion Club Limited, deregistered by the FCA in January 2023, is still listed as a branch on the Royal British Legion&rsquo;s website. These counts describe version 1.3.1 and have not been recalculated for version 1.4.</p>
       </div>
 
       <!-- Section A4: Company Type Inclusion -->
@@ -2502,6 +2639,8 @@ body.high-contrast .figure-caption {
           </tbody>
         </table>
 
+        <p>&ldquo;Converted/Closed&rdquo; is the category Companies House gives to registered societies and community interest companies that have converted to another legal form. Dormant companies and property management companies of the included types are included when the register is built but are withheld from publication in version 1.4 (see <a href="#withheld-records">Section 4</a>).</p>
+
         <h3>Excluded Company Types</h3>
         <table>
           <thead>
@@ -2525,11 +2664,39 @@ body.high-contrast .figure-caption {
             <tr><td>United Kingdom Economic Interest Grouping</td></tr>
             <tr><td>United Kingdom Societas</td></tr>
             <tr><td>Old Public Company</td></tr>
-            <tr><td>Other Company Type</td></tr>
+            <tr><td>Other company type</td></tr>
             <tr><td>Protected Cell Company</td></tr>
             <tr><td>Royal Charter Company</td></tr>
             <tr><td>Further Education and Sixth Form College Corps</td></tr>
-            <tr><td>Other company type</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="subtype-rules">Subtype Rules for &lsquo;Other&rsquo; Organisations</h3>
+
+        <p>Organisations of type &lsquo;Other&rsquo; are given a subtype by the rules below, applied in the order shown; each organisation takes the first subtype whose rule it meets. The primary SIC code is the organisation&rsquo;s first five-digit (SIC 2007) code, and a division is its first two digits. Where both tests are given, meeting either one is enough. Name tests look for the words shown anywhere in the organisation&rsquo;s name; single words such as SCHOOL or CHURCH must appear as whole words.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th class="numeric">Order</th>
+              <th>Subtype</th>
+              <th>Primary SIC code</th>
+              <th>Name contains</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="numeric">1</td><td>Housing Association</td><td>None; instead, a housing-regulator record among the organisation&rsquo;s linked records</td><td>HOUSING ASSOCIATION, HOUSING SOCIETY, ALMSHOUSE</td></tr>
+            <tr><td class="numeric">2</td><td>Dormant Company</td><td>99999</td><td>&ndash;</td></tr>
+            <tr><td class="numeric">3</td><td>Property Management Company</td><td>Division 68</td><td>MANAGEMENT COMPANY, MANAGEMENT LIMITED, RTM, RIGHT TO MANAGE, FREEHOLD, COMMONHOLD, ESTATE MANAGEMENT (never: community land trusts; residents&rsquo;, tenants&rsquo; or community associations)</td></tr>
+            <tr><td class="numeric">4</td><td>Education Institution</td><td>Division 85</td><td>SCHOOL, ACADEMY TRUST, MULTI-ACADEMY, MAT, UNIVERSITY, STUDENTS UNION, COLLEGE OF, NURSERY SCHOOL, PRE-SCHOOL, PLAYGROUP</td></tr>
+            <tr><td class="numeric">5</td><td>Sports Club</td><td>Division 93</td><td>FOOTBALL CLUB, CRICKET CLUB, RUGBY CLUB, TENNIS CLUB, GOLF CLUB, SWIMMING CLUB, BOWLING CLUB, ATHLETICS CLUB, HOCKEY CLUB, SAILING CLUB, ROWING CLUB, BOXING CLUB, GYMNASTICS, SPORTS CLUB, CYCLING CLUB</td></tr>
+            <tr><td class="numeric">6</td><td>Religious Organisation</td><td>94910</td><td>CHURCH, MOSQUE, SYNAGOGUE, TEMPLE, GURDWARA, CHAPEL, PARISH COUNCIL OF, PAROCHIAL CHURCH, DIOCESAN, METHODIST, BAPTIST, QUAKER, ISLAMIC CENTRE, CHRISTIAN FELLOWSHIP, GOSPEL HALL</td></tr>
+            <tr><td class="numeric">7</td><td>Arts Organisation</td><td>Divisions 90 and 91</td><td>THEATRE, MUSEUM, GALLERY, ARTS CENTRE, ARTS COUNCIL, ORCHESTRA, CHOIR, CHORAL, DRAMA GROUP, FILM SOCIETY, MUSIC SOCIETY, LITERARY, HERITAGE TRUST, CONSERVATION TRUST</td></tr>
+            <tr><td class="numeric">8</td><td>Health Organisation</td><td>Divisions 86 and 87</td><td>&ndash;</td></tr>
+            <tr><td class="numeric">9</td><td>Social Services Organisation</td><td>Division 88</td><td>&ndash;</td></tr>
+            <tr><td class="numeric">10</td><td>Professional / Trade Body</td><td>94110, 94120, 94200</td><td>&ndash;</td></tr>
+            <tr><td class="numeric">11</td><td>Membership Organisation</td><td>Any other code in division 94</td><td>&ndash;</td></tr>
+            <tr><td class="numeric">12</td><td>Other Company Limited By Guarantee</td><td colspan="2">Every remaining organisation of type &lsquo;Other&rsquo;</td></tr>
           </tbody>
         </table>
       </div>
@@ -2576,6 +2743,8 @@ body.high-contrast .figure-caption {
             </tr>
           </tbody>
         </table>
+
+        <p>Companion datasets may use identifiers from an earlier release; resolve them to v1.4 main records through the matches file (see <a href="#using-the-files">Section 3.5, Using the Files</a>). Withheld Companies House records have no v1.4 counterpart.</p>
 
         <div class="callout callout-tip">
           <p><strong>Tip:</strong> When linking charities to Companies House financial data, use the matches file to find the corresponding <code>GB-COH-</code> UID. A charity with UID <code>GB-CHC-200009</code> may have a Companies House match at <code>GB-COH-00686799</code>, and the financial data will be keyed on the Companies House UID.</p>
