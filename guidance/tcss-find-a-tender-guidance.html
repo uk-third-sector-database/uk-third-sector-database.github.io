@@ -892,12 +892,12 @@ body.high-contrast .figure-caption {
 
 <p>This dataset provides award-level records of public contracts awarded under the <a href="https://www.legislation.gov.uk/ukpga/2023/54">Procurement Act 2023</a> and published on <a href="https://www.find-tender.service.gov.uk/">Find a Tender</a>, the UK government's central digital platform for procurement notices, enriched with the project's classification of who won each contract. It was produced by the <a href="https://uk-third-sector-database.github.io/">UK Third and Civil Society Sector Database</a> project, which collects, processes and links public administrative data on civil society organisations throughout the UK.</p>
 <p>The file covers awards to <em>all</em> suppliers. Civil society winners (registered charities, community interest companies, co-operatives and mutuals, and other nonprofit companies) are identified by matching the published registry identifier, and where none is published the supplier name and postcode, to the TCSS Organisation Register; a matched winner carries the organisation's <code>spine_uid</code>. Retaining every award is what makes it possible to measure civil society's share of the market, the procurement routes through which civil society organisations win contracts, and the competition they face.</p>
-<p>The dataset contains 60,009 awarded contracts from 2,057 public buyer organisations, naming 35,541 distinct suppliers. 5,247 awards (8.7%) have at least one winner that is a register-confirmed civil society organisation; 3,004 such organisations appear. The awards are dated from 2025-02-24 (the day the Act commenced) to 2026-11-05, drawn from the Find a Tender bulk release of 2026-11-08.</p>
+<p>The dataset contains 60,009 awarded contracts from 2,057 public buyer organisations, naming 35,540 distinct suppliers. 5,249 awards (8.7%) have at least one winner that is a register-confirmed civil society organisation; 3,006 such organisations appear. The awards are dated from 2025-02-24 (the day the Act commenced) to 2026-11-05, drawn from the Find a Tender bulk release of 2026-11-08.</p>
 <div class="stat-cards">
 <div class="stat-card"><span class="number">60,009</span><span class="label">Awarded Contracts</span></div>
-<div class="stat-card"><span class="number">35,541</span><span class="label">Suppliers</span></div>
+<div class="stat-card"><span class="number">35,540</span><span class="label">Suppliers</span></div>
 <div class="stat-card"><span class="number">2,057</span><span class="label">Buyer Organisations</span></div>
-<div class="stat-card"><span class="number">5,247</span><span class="label">Awards with a CSO Winner</span></div>
+<div class="stat-card"><span class="number">5,249</span><span class="label">Awards with a CSO Winner</span></div>
 </div>
 <div class="callout callout-info">
 <p><strong>Related dataset.</strong> The project's <a href="https://uk-third-sector-database.github.io/guidance/tcss-contracts-finder-guidance.html">Contracts Finder Records</a> cover awards published on Contracts Finder from 2015 under the Public Contracts Regulations 2015. This dataset begins where that regime ends: the Procurement Act 2023 commenced on 24 February 2025 and its notices are published on Find a Tender. The two platforms use different notice structures, identifiers and value conventions, so the two datasets should be analysed side by side rather than appended into one series.</p>
@@ -922,7 +922,7 @@ body.high-contrast .figure-caption {
 <tbody>
 <tr><td><code>findatender-awards.csv</code></td><td>One row per awarded contract (<code>ocid</code> × <code>award_id</code>)</td><td style="text-align:right">60,009</td><td style="text-align:right">109</td></tr>
 <tr><td><code>findatender-award-suppliers.csv</code></td><td>One row per winning organisation per award (<code>ocid</code> × <code>award_id</code> × <code>supplier_id</code>)</td><td style="text-align:right">94,385</td><td style="text-align:right">23</td></tr>
-<tr><td><code>findatender-supplier-ppon-crosswalk.csv</code></td><td>One row per PPON and organisation pair; one row per organisation with no PPON</td><td style="text-align:right">3,042</td><td style="text-align:right">15</td></tr>
+<tr><td><code>findatender-supplier-ppon-crosswalk.csv</code></td><td>One row per PPON and organisation pair; one row per organisation with no PPON</td><td style="text-align:right">3,044</td><td style="text-align:right">15</td></tr>
 <tr><td><code>findatender-column-manifest.csv</code></td><td>One row per released column: file, position, name, internal source column, class, missingness and distinct values</td><td style="text-align:right">132</td><td style="text-align:right">8</td></tr>
 </tbody>
 </table>
@@ -1094,7 +1094,7 @@ body.high-contrast .figure-caption {
 <tr><td><code>any_sme_declared</code></td><td>≥1 winner resolves as SME (OCP rule at (<code>ocid</code>, <code>supplier_id</code>): any sme tag wins, else large; three-valued)</td><td>Boolean</td><td>100%</td></tr>
 <tr><td><code>winner_supplier_ids</code></td><td><strong>Who won, without a join</strong>: the <code>supplier_id</code> of every winner, ';'-joined where <code>n_suppliers</code> &gt; 1 (one value on single-winner awards). <code>supplier_id</code> is the organisation key of the supplier file and lookup. Never NA: every award names at least one identifiable winner.</td><td>Text</td><td>100%</td></tr>
 <tr><td><code>winner_supplier_names</code></td><td>The published name of every winner in <code>winner_supplier_ids</code>, in the same order, ' \| '-joined (published names contain ';'); built in the same step as the ids. A winner whose published name is blank (identified by identifier only) carries the token "(name not published)". NA iff the ids are NA</td><td>Text</td><td>100%</td></tr>
-<tr><td><code>winner_spine_uids</code></td><td>Spine uid of every CSO winner (UK rows), ';'-joined; NA when no winner is a CSO. Joins to the TCSS Organisation Register</td><td>Text</td><td>8.7%</td></tr>
+<tr><td><code>winner_spine_uids</code></td><td>Spine uid of every CSO winner (UK rows), ';'-joined; NA when no winner is a CSO. Joins to the TCSS Organisation Register</td><td>Text</td><td>8.8%</td></tr>
 </tbody>
 </table>
 <h3 id="rq4-fts-awards-release-csv-bid-statistics-rule-based-coverage-reg-27">Bid statistics (published by rule on competed above-threshold awards)</h3>
@@ -1196,9 +1196,9 @@ body.high-contrast .figure-caption {
 <table>
 <thead><tr><th>Buyer nation</th><th>All awards</th><th>Share</th><th>Awards with a CSO winner</th><th>CSO share within group</th><th>Share of CSO awards</th></tr></thead>
 <tbody>
-<tr><td>England</td><td style="text-align:right">55,319</td><td style="text-align:right">92.2%</td><td style="text-align:right">4,766</td><td style="text-align:right">8.6%</td><td style="text-align:right">90.8%</td></tr>
+<tr><td>England</td><td style="text-align:right">55,319</td><td style="text-align:right">92.2%</td><td style="text-align:right">4,770</td><td style="text-align:right">8.6%</td><td style="text-align:right">90.9%</td></tr>
 <tr><td>Wales</td><td style="text-align:right">3,186</td><td style="text-align:right">5.3%</td><td style="text-align:right">361</td><td style="text-align:right">11.3%</td><td style="text-align:right">6.9%</td></tr>
-<tr><td>Northern Ireland</td><td style="text-align:right">1,344</td><td style="text-align:right">2.2%</td><td style="text-align:right">104</td><td style="text-align:right">7.7%</td><td style="text-align:right">2.0%</td></tr>
+<tr><td>Northern Ireland</td><td style="text-align:right">1,344</td><td style="text-align:right">2.2%</td><td style="text-align:right">102</td><td style="text-align:right">7.6%</td><td style="text-align:right">1.9%</td></tr>
 <tr><td>Scotland</td><td style="text-align:right">144</td><td style="text-align:right">0.2%</td><td style="text-align:right">16</td><td style="text-align:right">11.1%</td><td style="text-align:right">0.3%</td></tr>
 <tr><td>Unknown</td><td style="text-align:right">16</td><td style="text-align:right">0.0%</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:right">0.0%</td></tr>
 </tbody>
@@ -1207,14 +1207,14 @@ body.high-contrast .figure-caption {
 <table>
 <thead><tr><th>Buyer type</th><th>All awards</th><th>Share</th><th>Awards with a CSO winner</th><th>CSO share within group</th><th>Share of CSO awards</th></tr></thead>
 <tbody>
-<tr><td>Local Government</td><td style="text-align:right">26,019</td><td style="text-align:right">43.4%</td><td style="text-align:right">3,171</td><td style="text-align:right">12.2%</td><td style="text-align:right">60.4%</td></tr>
-<tr><td>UK Government</td><td style="text-align:right">12,670</td><td style="text-align:right">21.1%</td><td style="text-align:right">942</td><td style="text-align:right">7.4%</td><td style="text-align:right">18.0%</td></tr>
+<tr><td>Local Government</td><td style="text-align:right">26,019</td><td style="text-align:right">43.4%</td><td style="text-align:right">3,174</td><td style="text-align:right">12.2%</td><td style="text-align:right">60.5%</td></tr>
+<tr><td>UK Government</td><td style="text-align:right">12,663</td><td style="text-align:right">21.1%</td><td style="text-align:right">939</td><td style="text-align:right">7.4%</td><td style="text-align:right">17.9%</td></tr>
 <tr><td>NHS</td><td style="text-align:right">9,500</td><td style="text-align:right">15.8%</td><td style="text-align:right">558</td><td style="text-align:right">5.9%</td><td style="text-align:right">10.6%</td></tr>
-<tr><td>CSO</td><td style="text-align:right">4,938</td><td style="text-align:right">8.2%</td><td style="text-align:right">189</td><td style="text-align:right">3.8%</td><td style="text-align:right">3.6%</td></tr>
-<tr><td>Education Institution</td><td style="text-align:right">3,659</td><td style="text-align:right">6.1%</td><td style="text-align:right">209</td><td style="text-align:right">5.7%</td><td style="text-align:right">4.0%</td></tr>
+<tr><td>CSO</td><td style="text-align:right">4,965</td><td style="text-align:right">8.3%</td><td style="text-align:right">193</td><td style="text-align:right">3.9%</td><td style="text-align:right">3.7%</td></tr>
+<tr><td>Education Institution</td><td style="text-align:right">3,655</td><td style="text-align:right">6.1%</td><td style="text-align:right">209</td><td style="text-align:right">5.7%</td><td style="text-align:right">4.0%</td></tr>
 <tr><td>Police, Fire and Rescue</td><td style="text-align:right">1,848</td><td style="text-align:right">3.1%</td><td style="text-align:right">141</td><td style="text-align:right">7.6%</td><td style="text-align:right">2.7%</td></tr>
-<tr><td>Other</td><td style="text-align:right">1,080</td><td style="text-align:right">1.8%</td><td style="text-align:right">15</td><td style="text-align:right">1.4%</td><td style="text-align:right">0.3%</td></tr>
-<tr><td>Private Sector</td><td style="text-align:right">295</td><td style="text-align:right">0.5%</td><td style="text-align:right">22</td><td style="text-align:right">7.5%</td><td style="text-align:right">0.4%</td></tr>
+<tr><td>Other</td><td style="text-align:right">1,077</td><td style="text-align:right">1.8%</td><td style="text-align:right">15</td><td style="text-align:right">1.4%</td><td style="text-align:right">0.3%</td></tr>
+<tr><td>Private Sector</td><td style="text-align:right">282</td><td style="text-align:right">0.5%</td><td style="text-align:right">20</td><td style="text-align:right">7.1%</td><td style="text-align:right">0.4%</td></tr>
 </tbody>
 </table>
 <h3 id="routes-to-award">Routes to Award</h3>
@@ -1222,11 +1222,11 @@ body.high-contrast .figure-caption {
 <table>
 <thead><tr><th>Route to award</th><th>All awards</th><th>Share</th><th>Awards with a CSO winner</th><th>CSO share within group</th><th>Share of CSO awards</th></tr></thead>
 <tbody>
-<tr><td>Below threshold - without competition</td><td style="text-align:right">21,595</td><td style="text-align:right">36.0%</td><td style="text-align:right">2,161</td><td style="text-align:right">10.0%</td><td style="text-align:right">41.2%</td></tr>
-<tr><td>Below threshold - limited competition</td><td style="text-align:right">11,296</td><td style="text-align:right">18.8%</td><td style="text-align:right">376</td><td style="text-align:right">3.3%</td><td style="text-align:right">7.2%</td></tr>
-<tr><td>Open procedure</td><td style="text-align:right">8,349</td><td style="text-align:right">13.9%</td><td style="text-align:right">1,242</td><td style="text-align:right">14.9%</td><td style="text-align:right">23.7%</td></tr>
-<tr><td>Below threshold - unknown</td><td style="text-align:right">6,248</td><td style="text-align:right">10.4%</td><td style="text-align:right">411</td><td style="text-align:right">6.6%</td><td style="text-align:right">7.8%</td></tr>
-<tr><td>Below threshold - open competition</td><td style="text-align:right">5,422</td><td style="text-align:right">9.0%</td><td style="text-align:right">494</td><td style="text-align:right">9.1%</td><td style="text-align:right">9.4%</td></tr>
+<tr><td>Below threshold - without competition</td><td style="text-align:right">21,595</td><td style="text-align:right">36.0%</td><td style="text-align:right">2,162</td><td style="text-align:right">10.0%</td><td style="text-align:right">41.2%</td></tr>
+<tr><td>Below threshold - limited competition</td><td style="text-align:right">11,296</td><td style="text-align:right">18.8%</td><td style="text-align:right">377</td><td style="text-align:right">3.3%</td><td style="text-align:right">7.2%</td></tr>
+<tr><td>Open procedure</td><td style="text-align:right">8,349</td><td style="text-align:right">13.9%</td><td style="text-align:right">1,243</td><td style="text-align:right">14.9%</td><td style="text-align:right">23.7%</td></tr>
+<tr><td>Below threshold - unknown</td><td style="text-align:right">6,248</td><td style="text-align:right">10.4%</td><td style="text-align:right">412</td><td style="text-align:right">6.6%</td><td style="text-align:right">7.8%</td></tr>
+<tr><td>Below threshold - open competition</td><td style="text-align:right">5,422</td><td style="text-align:right">9.0%</td><td style="text-align:right">492</td><td style="text-align:right">9.1%</td><td style="text-align:right">9.4%</td></tr>
 <tr><td>Direct award</td><td style="text-align:right">2,761</td><td style="text-align:right">4.6%</td><td style="text-align:right">303</td><td style="text-align:right">11.0%</td><td style="text-align:right">5.8%</td></tr>
 <tr><td>Competitive flexible procedure</td><td style="text-align:right">2,239</td><td style="text-align:right">3.7%</td><td style="text-align:right">163</td><td style="text-align:right">7.3%</td><td style="text-align:right">3.1%</td></tr>
 <tr><td>Below threshold - award under framework</td><td style="text-align:right">1,178</td><td style="text-align:right">2.0%</td><td style="text-align:right">45</td><td style="text-align:right">3.8%</td><td style="text-align:right">0.9%</td></tr>
@@ -1239,21 +1239,21 @@ body.high-contrast .figure-caption {
 <table>
 <thead><tr><th>Verdict (cso_status)</th><th>Supplier rows</th><th>Share of rows</th><th>Distinct suppliers</th></tr></thead>
 <tbody>
-<tr><td>non-CSO</td><td style="text-align:right">86,623</td><td style="text-align:right">91.8%</td><td style="text-align:right">32,251</td></tr>
-<tr><td>CSO</td><td style="text-align:right">7,006</td><td style="text-align:right">7.4%</td><td style="text-align:right">3,004</td></tr>
+<tr><td>non-CSO</td><td style="text-align:right">86,620</td><td style="text-align:right">91.8%</td><td style="text-align:right">32,249</td></tr>
+<tr><td>CSO</td><td style="text-align:right">7,011</td><td style="text-align:right">7.4%</td><td style="text-align:right">3,006</td></tr>
 <tr><td>(non-UK, no verdict)</td><td style="text-align:right">676</td><td style="text-align:right">0.7%</td><td style="text-align:right">254</td></tr>
-<tr><td>unresolved</td><td style="text-align:right">80</td><td style="text-align:right">0.1%</td><td style="text-align:right">60</td></tr>
+<tr><td>unresolved</td><td style="text-align:right">78</td><td style="text-align:right">0.1%</td><td style="text-align:right">58</td></tr>
 </tbody>
 </table>
 <h3 id="which-registers">Which Registers the Civil Society Winners Come From</h3>
 <table>
 <thead><tr><th>Prefix</th><th>Source register</th><th>CSO winner rows</th><th>Distinct organisations</th><th>Share of CSO winner rows</th></tr></thead>
 <tbody>
-<tr><td>GB-CHC</td><td>Charity Commission for England &amp; Wales</td><td style="text-align:right">4,494</td><td style="text-align:right">1,873</td><td style="text-align:right">64.1%</td></tr>
-<tr><td>GB-COH</td><td>Companies House</td><td style="text-align:right">1,967</td><td style="text-align:right">956</td><td style="text-align:right">28.1%</td></tr>
+<tr><td>GB-CHC</td><td>Charity Commission for England &amp; Wales</td><td style="text-align:right">4,501</td><td style="text-align:right">1,878</td><td style="text-align:right">64.2%</td></tr>
+<tr><td>GB-COH</td><td>Companies House</td><td style="text-align:right">1,959</td><td style="text-align:right">950</td><td style="text-align:right">27.9%</td></tr>
 <tr><td>GB-MPR</td><td>Mutuals Public Register (FCA)</td><td style="text-align:right">346</td><td style="text-align:right">107</td><td style="text-align:right">4.9%</td></tr>
+<tr><td>GB-NIC</td><td>Charity Commission for Northern Ireland</td><td style="text-align:right">75</td><td style="text-align:right">41</td><td style="text-align:right">1.1%</td></tr>
 <tr><td>GB-SC</td><td>Office of the Scottish Charity Regulator</td><td style="text-align:right">75</td><td style="text-align:right">20</td><td style="text-align:right">1.1%</td></tr>
-<tr><td>GB-NIC</td><td>Charity Commission for Northern Ireland</td><td style="text-align:right">69</td><td style="text-align:right">38</td><td style="text-align:right">1.0%</td></tr>
 <tr><td>GB-COOP</td><td>Co-operatives UK</td><td style="text-align:right">55</td><td style="text-align:right">10</td><td style="text-align:right">0.8%</td></tr>
 </tbody>
 </table>
@@ -1261,10 +1261,10 @@ body.high-contrast .figure-caption {
 <table>
 <thead><tr><th>Organisation type (spine_cso_type)</th><th>CSO winner rows</th><th>Distinct organisations</th></tr></thead>
 <tbody>
-<tr><td>Charity</td><td style="text-align:right">4,618</td><td style="text-align:right">1,927</td></tr>
-<tr><td>Other</td><td style="text-align:right">1,143</td><td style="text-align:right">484</td></tr>
-<tr><td>CIC</td><td style="text-align:right">844</td><td style="text-align:right">476</td></tr>
-<tr><td>Co-operative / Mutual</td><td style="text-align:right">401</td><td style="text-align:right">117</td></tr>
+<tr><td>Charity</td><td style="text-align:right">4,631</td><td style="text-align:right">1,935</td></tr>
+<tr><td>Other</td><td style="text-align:right">1,124</td><td style="text-align:right">475</td></tr>
+<tr><td>CIC</td><td style="text-align:right">842</td><td style="text-align:right">474</td></tr>
+<tr><td>Co-operative / Mutual</td><td style="text-align:right">414</td><td style="text-align:right">122</td></tr>
 </tbody>
 </table>
 <h3 id="awards-by-month">Awards by Month</h3>
@@ -1275,18 +1275,18 @@ body.high-contrast .figure-caption {
 <tr><td>2025-02</td><td style="text-align:right">201</td><td style="text-align:right">0.3%</td><td style="text-align:right">16</td><td style="text-align:right">8.0%</td><td style="text-align:right">0.3%</td></tr>
 <tr><td>2025-03</td><td style="text-align:right">1,730</td><td style="text-align:right">2.9%</td><td style="text-align:right">203</td><td style="text-align:right">11.7%</td><td style="text-align:right">3.9%</td></tr>
 <tr><td>2025-04</td><td style="text-align:right">1,799</td><td style="text-align:right">3.0%</td><td style="text-align:right">181</td><td style="text-align:right">10.1%</td><td style="text-align:right">3.4%</td></tr>
-<tr><td>2025-05</td><td style="text-align:right">1,693</td><td style="text-align:right">2.8%</td><td style="text-align:right">129</td><td style="text-align:right">7.6%</td><td style="text-align:right">2.5%</td></tr>
+<tr><td>2025-05</td><td style="text-align:right">1,693</td><td style="text-align:right">2.8%</td><td style="text-align:right">127</td><td style="text-align:right">7.5%</td><td style="text-align:right">2.4%</td></tr>
 <tr><td>2025-06</td><td style="text-align:right">2,025</td><td style="text-align:right">3.4%</td><td style="text-align:right">133</td><td style="text-align:right">6.6%</td><td style="text-align:right">2.5%</td></tr>
 <tr><td>2025-07</td><td style="text-align:right">2,622</td><td style="text-align:right">4.4%</td><td style="text-align:right">247</td><td style="text-align:right">9.4%</td><td style="text-align:right">4.7%</td></tr>
 <tr><td>2025-08</td><td style="text-align:right">2,408</td><td style="text-align:right">4.0%</td><td style="text-align:right">218</td><td style="text-align:right">9.1%</td><td style="text-align:right">4.2%</td></tr>
 <tr><td>2025-09</td><td style="text-align:right">3,393</td><td style="text-align:right">5.7%</td><td style="text-align:right">280</td><td style="text-align:right">8.3%</td><td style="text-align:right">5.3%</td></tr>
 <tr><td>2025-10</td><td style="text-align:right">3,086</td><td style="text-align:right">5.1%</td><td style="text-align:right">231</td><td style="text-align:right">7.5%</td><td style="text-align:right">4.4%</td></tr>
 <tr><td>2025-11</td><td style="text-align:right">2,740</td><td style="text-align:right">4.6%</td><td style="text-align:right">230</td><td style="text-align:right">8.4%</td><td style="text-align:right">4.4%</td></tr>
-<tr><td>2025-12</td><td style="text-align:right">3,031</td><td style="text-align:right">5.1%</td><td style="text-align:right">256</td><td style="text-align:right">8.4%</td><td style="text-align:right">4.9%</td></tr>
+<tr><td>2025-12</td><td style="text-align:right">3,031</td><td style="text-align:right">5.1%</td><td style="text-align:right">257</td><td style="text-align:right">8.5%</td><td style="text-align:right">4.9%</td></tr>
 <tr><td>2026-01</td><td style="text-align:right">3,110</td><td style="text-align:right">5.2%</td><td style="text-align:right">253</td><td style="text-align:right">8.1%</td><td style="text-align:right">4.8%</td></tr>
 <tr><td>2026-02</td><td style="text-align:right">3,655</td><td style="text-align:right">6.1%</td><td style="text-align:right">324</td><td style="text-align:right">8.9%</td><td style="text-align:right">6.2%</td></tr>
-<tr><td>2026-03</td><td style="text-align:right">5,029</td><td style="text-align:right">8.4%</td><td style="text-align:right">538</td><td style="text-align:right">10.7%</td><td style="text-align:right">10.3%</td></tr>
-<tr><td>2026-04</td><td style="text-align:right">3,496</td><td style="text-align:right">5.8%</td><td style="text-align:right">394</td><td style="text-align:right">11.3%</td><td style="text-align:right">7.5%</td></tr>
+<tr><td>2026-03</td><td style="text-align:right">5,029</td><td style="text-align:right">8.4%</td><td style="text-align:right">538</td><td style="text-align:right">10.7%</td><td style="text-align:right">10.2%</td></tr>
+<tr><td>2026-04</td><td style="text-align:right">3,496</td><td style="text-align:right">5.8%</td><td style="text-align:right">397</td><td style="text-align:right">11.4%</td><td style="text-align:right">7.6%</td></tr>
 <tr><td>2026-05</td><td style="text-align:right">2,917</td><td style="text-align:right">4.9%</td><td style="text-align:right">229</td><td style="text-align:right">7.9%</td><td style="text-align:right">4.4%</td></tr>
 <tr><td>2026-06</td><td style="text-align:right">3,738</td><td style="text-align:right">6.2%</td><td style="text-align:right">304</td><td style="text-align:right">8.1%</td><td style="text-align:right">5.8%</td></tr>
 <tr><td>2026-07</td><td style="text-align:right">4,268</td><td style="text-align:right">7.1%</td><td style="text-align:right">402</td><td style="text-align:right">9.4%</td><td style="text-align:right">7.7%</td></tr>
@@ -1301,18 +1301,18 @@ body.high-contrast .figure-caption {
 <table>
 <thead><tr><th>Signal</th><th>Awards flagged</th><th>Share of all awards</th><th>...of which register-matched CSO winner</th><th>CSO share among flagged</th><th>Share of all CSO awards captured</th></tr></thead>
 <tbody>
-<tr><td><code>any_lot_vcse_suitable</code> = TRUE (buyer marked a lot suitable for VCSEs)</td><td style="text-align:right">6,737</td><td style="text-align:right">11.2%</td><td style="text-align:right">1,576</td><td style="text-align:right">23.4%</td><td style="text-align:right">30.0%</td></tr>
-<tr><td><code>any_vcse_declared</code> = TRUE (a winner self-declared as VCSE)</td><td style="text-align:right">3,363</td><td style="text-align:right">5.6%</td><td style="text-align:right">2,375</td><td style="text-align:right">70.6%</td><td style="text-align:right">45.3%</td></tr>
+<tr><td><code>any_lot_vcse_suitable</code> = TRUE (buyer marked a lot suitable for VCSEs)</td><td style="text-align:right">6,737</td><td style="text-align:right">11.2%</td><td style="text-align:right">1,574</td><td style="text-align:right">23.4%</td><td style="text-align:right">30.0%</td></tr>
+<tr><td><code>any_vcse_declared</code> = TRUE (a winner self-declared as VCSE)</td><td style="text-align:right">3,363</td><td style="text-align:right">5.6%</td><td style="text-align:right">2,376</td><td style="text-align:right">70.7%</td><td style="text-align:right">45.3%</td></tr>
 </tbody>
 </table>
 <h3 id="what-csos-are-contracted-for">What Civil Society Organisations Are Contracted For</h3>
 <table>
 <thead><tr><th>CPV division</th><th>Division title (main CPV code)</th><th>Awards to CSOs</th><th>Share of CSO awards</th></tr></thead>
 <tbody>
-<tr><td>85</td><td>Health and social work services</td><td style="text-align:right">1,822</td><td style="text-align:right">34.7%</td></tr>
+<tr><td>85</td><td>Health and social work services</td><td style="text-align:right">1,824</td><td style="text-align:right">34.7%</td></tr>
 <tr><td>80</td><td>Education and training services</td><td style="text-align:right">930</td><td style="text-align:right">17.7%</td></tr>
-<tr><td>79</td><td>Business services: law, marketing, consulting, recruitment, printing and security</td><td style="text-align:right">692</td><td style="text-align:right">13.2%</td></tr>
-<tr><td>98</td><td>Other community, social and personal services</td><td style="text-align:right">312</td><td style="text-align:right">5.9%</td></tr>
+<tr><td>79</td><td>Business services: law, marketing, consulting, recruitment, printing and security</td><td style="text-align:right">693</td><td style="text-align:right">13.2%</td></tr>
+<tr><td>98</td><td>Other community, social and personal services</td><td style="text-align:right">310</td><td style="text-align:right">5.9%</td></tr>
 <tr><td>73</td><td>Research and development services and related consultancy services</td><td style="text-align:right">259</td><td style="text-align:right">4.9%</td></tr>
 <tr><td>75</td><td>Administration, defence and social security services</td><td style="text-align:right">210</td><td style="text-align:right">4.0%</td></tr>
 <tr><td>71</td><td>Architectural, construction, engineering and inspection services</td><td style="text-align:right">136</td><td style="text-align:right">2.6%</td></tr>
@@ -1347,8 +1347,8 @@ body.high-contrast .figure-caption {
 <table>
 <thead><tr><th></th><th>Awards with a value</th><th>25th percentile</th><th>Median</th><th>75th percentile</th><th>90th percentile</th><th>Total (£bn)</th></tr></thead>
 <tbody>
-<tr><td>All awards (summable value)</td><td style="text-align:right">54,316</td><td style="text-align:right">£36,400</td><td style="text-align:right">£72,350</td><td style="text-align:right">£187,747</td><td style="text-align:right">£780,000</td><td style="text-align:right">94.8</td></tr>
-<tr><td>Awards with a CSO winner (summable value)</td><td style="text-align:right">4,589</td><td style="text-align:right">£45,268</td><td style="text-align:right">£98,792</td><td style="text-align:right">£320,000</td><td style="text-align:right">£1,200,000</td><td style="text-align:right">5.8</td></tr>
+<tr><td>All awards (summable value)</td><td style="text-align:right">54,316</td><td style="text-align:right">£36,400</td><td style="text-align:right">£72,347</td><td style="text-align:right">£187,741</td><td style="text-align:right">£780,000</td><td style="text-align:right">94.7</td></tr>
+<tr><td>Awards with a CSO winner (summable value)</td><td style="text-align:right">4,591</td><td style="text-align:right">£45,314</td><td style="text-align:right">£98,770</td><td style="text-align:right">£319,529</td><td style="text-align:right">£1,200,000</td><td style="text-align:right">5.7</td></tr>
 </tbody>
 </table>
 <h3 id="hazard-flags">Hazard Flags</h3>
@@ -1434,6 +1434,7 @@ body.high-contrast .figure-caption {
 <table>
 <thead><tr><th>Version</th><th>Date</th><th>Changes</th></tr></thead>
 <tbody>
+<tr><td>1.4</td><td>December 2026</td><td>December update (60,009 awards, 94,385 winner rows) from the same Find a Tender bulk release of 2026-11-08. Suppliers are now classified against the TCSS Organisation Register v1.4 (December 2026). The value of one award is corrected where its contract notice stated 1,000 times the true value. The PPON crosswalk guide is now also published on the website.</td></tr>
 <tr><td>1.3</td><td>December 2026</td><td>December update (60,009 awards, 94,385 winner rows) from the same Find a Tender bulk release of 2026-11-08. Duplicate award objects of one contract kept once (ruling ak); supplier verdicts shared across a PPON when the organisation is civil society elsewhere (ruling n, V2); new <code>value_for_sum</code> column, the summable value (ruling al); each winner's equal share of the award's <code>value_for_sum</code> in the supplier file, marked as estimated where the award has more than one winner (ruling an); new PPON crosswalk file, its supplier identities reviewed and ruled by the project team; organisations on the register that commissioners would not regard as civil society (for example Network Rail) are not civil society in any of the three files: their supplier rows are released as non-CSO, the award-level civil society columns are computed without them, and they are left out of the crosswalk. Register records whose subtype is a dormant company or a property management company are likewise never treated as civil society (version 1.2 retained them as civil society suppliers); these records and the named organisations are removed from the register before matching, for suppliers, bidders and buyers. The PPON crosswalk's columns were renamed to plain descriptions (for example, spine_uid is now organisation_id and link_type is now ppon_link_basis), organisation_subtype is given only for organisations of type Other, a total_award_value_gbp column was added, and is_ambiguous and ambiguity_reason were removed. Register registration and removal dates are compared with the award date where it is known, otherwise with the award year. Cancelled awards, withheld supplier rows and awards with no identifiable winner removed (ruling am). Owner rulings correct three supplier attributions: awards published to "Coram" and to Coram PACEY are attributed to the Thomas Coram Foundation (GB-CHC-312278), and awards to The Salvation Army Trustee Company to The Salvation Army (GB-CHC-214779). Four columns added (<code>value_for_sum</code> and <code>withheld_suppliers_removed</code> in the awards file; <code>value_share_gbp</code> and <code>value_share_estimated</code> in the supplier file); no column removed or renamed in the awards and supplier files. Republished 2 December 2026: framework call-offs now count in <code>value_for_sum</code> at their own published value unless the value shows a sign of restating a framework ceiling (it repeats across awards of the same procurement or of a repeat group, is a contract value shared across awards, or equals the parent framework's value), so 212 call-offs are held out; the removal of dormant and property-management register records described above also takes effect in this republication, and buyer types now follow Find a Tender's published buyer classification, so buyers on the register that commissioners would not regard as civil society (for example Network Rail) are no longer typed as civil society buyers.</td></tr>
 <tr><td>1.2</td><td>November 2026</td><td>November refresh (60,717 awards, 95,455 winner rows) from the Find a Tender bulk release of 2026-11-08. Supplier and buyer identifiers are now derived from each organisation's own identifiers rather than its position in the file, so they normally persist between releases (an id changes when later notices publish a better identifier for the organisation): <code>supplier_id</code> is the TCSS Organisation Register identifier for civil society suppliers, otherwise the identifier published in the notice (for example GB-COH or GB-PPON), otherwise a name-derived identifier beginning N-; <code>buyer_org_id</code> is the buyer's PPON, otherwise another published identifier, otherwise a name-and-postcode identifier beginning N-. Identifiers in earlier versions do not carry over. Civil society suppliers are identified against Organisation Register v1.3.1 using the project's shared supplier-matching rules: merged register records are followed to the surviving record; no name match is made to a record removed before, or registered after, the award year; very short names, shortened names that many register records extend, and name matches whose legal form conflicts with the register are held; same-name register records are separated by registered postcode; Mutuals Public Register societies are matched on their society number; owner rulings take precedence over automatic matches; the trading subsidiaries Barnardo Services, UCAS Media and Cranstoun Services are attributed to their parent charities; and dormant and property-management companies on the register are retained as civil society suppliers. No column was added, removed or renamed.</td></tr>
 <tr><td>1.1</td><td>September 2026</td><td>September 2026 refresh (46,956 awards, 72,155 winner rows; bulk vintage unchanged). Rebuilt on run 6 of the project's refined supplier lookup (generic-name, census-match and legal-form safeguards for name-only register matches, owner rulings D77 to D81, and rejection of matches inherited from register records removed before the first award). No winner classification, headline or value changed: the winners file is identical to v1.0. The only change is the named-bidder count on one Plymouth City Council process, where one bidder moved from civil society to unresolved.</td></tr>

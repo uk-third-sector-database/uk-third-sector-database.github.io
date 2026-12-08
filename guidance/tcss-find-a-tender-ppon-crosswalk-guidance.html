@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Find a Tender Supplier PPON Crosswalk — Guide</title>
+
+<!-- Google Fonts: Lora + Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;600;700&display=swap"
+  rel="stylesheet"
+/>
+
+<!-- Bootstrap 3 CSS -->
+<link
+  rel="stylesheet"
+  href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css"
+/>
+
+<!-- jQuery UI (for tocify) -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/themes/base/jquery-ui.min.css"
+/>
+
+<!-- tocify CSS -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/jquery.tocify/1.9.0/stylesheets/jquery.tocify.min.css"
+/>
+
+<style>
+/* ================================================================
+   Base
+   ================================================================ */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #222222;
+  background: #F7F9FA;
+  margin: 0;
+  padding: 0;
+}
+
+/* ================================================================
+   Typography
+   ================================================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Lora', Georgia, serif;
+  color: #1A6B7C;
+  font-weight: 600;
+  margin-top: 1.4em;
+  margin-bottom: 0.6em;
+  line-height: 1.3;
+}
+
+h1 { font-size: 2em; }
+h2 { font-size: 1.55em; }
+h3 { font-size: 1.25em; }
+h4 { font-size: 1.1em; color: #2A9D8F; }
+h5 { font-size: 1em; color: #555555; }
+
+p {
+  margin-bottom: 1em;
+}
+
+a {
+  color: #2672B0;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font-size: 90%;
+  background: #F0F5F7;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: #1A6B7C;
+}
+
+pre {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #dde4ea;
+  margin: 2em 0;
+}
+
+/* ================================================================
+   Layout
+   ================================================================ */
+.main-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+.toc-content {
+  padding-top: 20px;
+  padding-bottom: 60px;
+}
+
+/* ================================================================
+   Collapsible TOC Sidebar
+   ================================================================ */
+#TOC {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 1500;
+  width: 280px;
+  background-color: #1A6B7C;
+  padding: 3.5rem 1.2rem 1.5rem 1.2rem;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: 3px 0 12px rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+#TOC.open {
+  transform: translateX(0);
+}
+
+.toc-toggle {
+  position: fixed;
+  top: 0.8rem;
+  left: 0.8rem;
+  z-index: 1600;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid #1A6B7C;
+  background: #F0F5F7;
+  color: #1A6B7C;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  transition: left 0.3s ease, background 0.2s;
+  line-height: 1;
+}
+
+.toc-toggle:hover {
+  background: #1A6B7C;
+  color: #fff;
+}
+
+.toc-toggle.shifted {
+  left: 292px;
+}
+
+.toc-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1400;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.toc-overlay.open {
+  display: block;
+}
+
+/* tocify overrides (dark sidebar) */
+.tocify {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tocify ul, .tocify li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  line-height: 1.4;
+}
+
+.tocify-header {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.tocify-subheader {
+  font-size: 0.9em;
+  padding-left: 14px !important;
+}
+
+.tocify .tocify-item {
+  padding: 6px 12px;
+  border-left: 3px solid transparent;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border-radius: 4px;
+}
+
+.tocify .tocify-item:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.tocify .tocify-item.active {
+  border-left-color: #E9C46A;
+  color: #fff;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.tocify a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ================================================================
+   Header / Title Block
+   ================================================================ */
+#header {
+  text-align: left;
+  padding: 30px 0 20px;
+  border-bottom: 3px solid #1A6B7C;
+  margin-bottom: 30px;
+}
+
+#header h1.title {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 2.2em;
+  font-weight: 700;
+  color: #1A6B7C;
+  margin: 0 0 6px 0;
+  line-height: 1.2;
+}
+
+#header h3.subtitle {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.15em;
+  font-weight: 400;
+  color: #5A7A8A;
+  margin: 0 0 4px 0;
+}
+
+#header h4.date {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.95em;
+  font-weight: 400;
+  color: #555555;
+  margin: 0;
+}
+
+/* ================================================================
+   gt-style Tables
+   ================================================================ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2em 0;
+  font-size: 0.92em;
+  background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+thead th {
+  background: #1A6B7C;
+  color: #fff;
+  font-weight: 600;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 2px solid #1A6B7C;
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 9px 14px;
+  border-bottom: 1px solid #eef1f5;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F0F5F7;
+}
+
+tbody tr:hover {
+  background: #e6eff4;
+}
+
+td.numeric, th.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+caption {
+  caption-side: top;
+  font-size: 0.95em;
+  font-weight: 600;
+  color: #1A6B7C;
+  padding: 8px 0;
+  text-align: left;
+}
+
+/* ================================================================
+   Stat Cards
+   ================================================================ */
+.stat-cards {
+  display: flex;
+  gap: 18px;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 170px;
+  background: #ffffff;
+  border-left: 4px solid #2A9D8F;
+  padding: 18px 20px;
+  border-radius: 0 8px 8px 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.15s ease;
+}
+
+.stat-card:hover {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card .number {
+  font-size: 1.9em;
+  font-weight: 700;
+  color: #1A6B7C;
+  display: block;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.stat-card .label {
+  font-size: 0.88em;
+  color: #555555;
+  font-weight: 500;
+}
+
+/* ================================================================
+   Figure Containers
+   ================================================================ */
+.figure-container {
+  margin: 24px 0;
+  text-align: center;
+}
+
+.figure-container img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.figure-caption {
+  font-size: 0.88em;
+  color: #5A7A8A;
+  margin-top: 8px;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ================================================================
+   Coverage Bars
+   ================================================================ */
+.coverage-bar-container {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.coverage-item {
+  flex: 1;
+  min-width: 200px;
+  background: #fff;
+  border: 1px solid #dde4ea;
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.coverage-item .cov-label {
+  font-size: 0.85em;
+  color: #555555;
+  margin-bottom: 8px;
+}
+
+.coverage-item .cov-bar {
+  height: 10px;
+  background: #e8eef4;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+
+.coverage-item .cov-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1A6B7C, #2A9D8F);
+  border-radius: 5px;
+}
+
+.coverage-item .cov-pct {
+  font-size: 1.3em;
+  font-weight: 700;
+  color: #1A6B7C;
+}
+
+/* ================================================================
+   Callout Boxes
+   ================================================================ */
+.callout {
+  padding: 16px 20px;
+  border-radius: 6px;
+  margin: 20px 0;
+  border-left: 4px solid;
+}
+
+.callout-info {
+  background: #eef6fa;
+  border-left-color: #2672B0;
+  color: #1a4a6b;
+}
+
+.callout-warning {
+  background: #fef9ec;
+  border-left-color: #e6a817;
+  color: #7a5c0b;
+}
+
+.callout-tip {
+  background: #eef8f3;
+  border-left-color: #2A9D8F;
+  color: #1a5c4a;
+}
+
+/* ================================================================
+   Section Level Styles
+   ================================================================ */
+.section.level1 {
+  margin-top: 40px;
+  padding-top: 10px;
+}
+
+.section.level1 > h1 {
+  border-bottom: 3px solid #2A9D8F;
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+}
+
+.section.level2 {
+  margin-top: 28px;
+}
+
+.section.level3 {
+  margin-top: 20px;
+}
+
+/* ================================================================
+   Footer
+   ================================================================ */
+.report-footer {
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid #dde4ea;
+  color: #555555;
+  font-size: 0.9em;
+}
+
+.report-footer em {
+  color: #5A7A8A;
+}
+
+/* ================================================================
+   Accessibility Panel
+   ================================================================ */
+.a11y-btn {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1050;
+  border: 2px solid #1A6B7C;
+  color: #1A6B7C;
+  background: #F0F5F7;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.a11y-btn:hover {
+  background: #1A6B7C;
+  color: #fff;
+}
+
+.a11y-panel {
+  position: fixed;
+  top: 62px;
+  right: 12px;
+  z-index: 1050;
+  background: #fff;
+  border: 1px solid #dde4ea;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.13);
+  padding: 18px 20px 14px;
+  min-width: 180px;
+  display: none;
+}
+
+.a11y-panel.open {
+  display: block;
+}
+
+.a11y-panel label {
+  color: #1A6B7C;
+  font-weight: 600;
+  font-size: 0.93em;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.size-btns {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.size-btns button {
+  border: 2px solid #1A6B7C;
+  color: #1A6B7C;
+  background: #fff;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 4px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.size-btns button:hover,
+.size-btns button.active {
+  background: #1A6B7C;
+  color: #fff;
+}
+
+.contrast-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Font size classes */
+body.font-medium {
+  font-size: 18px;
+}
+body.font-medium h1 { font-size: 2.3em; }
+body.font-medium h2 { font-size: 1.75em; }
+body.font-medium h3 { font-size: 1.4em; }
+body.font-medium table { font-size: 1em; }
+
+body.font-large {
+  font-size: 22px;
+}
+body.font-large h1 { font-size: 2.5em; }
+body.font-large h2 { font-size: 1.9em; }
+body.font-large h3 { font-size: 1.55em; }
+body.font-large table { font-size: 1.1em; }
+
+/* High contrast mode */
+body.high-contrast {
+  background: #1a1a2e;
+  color: #e0e0e0;
+}
+
+body.high-contrast h1,
+body.high-contrast h2,
+body.high-contrast h3,
+body.high-contrast h4,
+body.high-contrast h5,
+body.high-contrast h6 {
+  color: #7ab8e0;
+}
+
+body.high-contrast #header {
+  border-bottom-color: #7ab8e0;
+}
+
+body.high-contrast #header h1.title {
+  color: #7ab8e0;
+}
+
+body.high-contrast #header h3.subtitle {
+  color: #a0c4d8;
+}
+
+body.high-contrast a {
+  color: #7ab8e0;
+}
+
+body.high-contrast table {
+  background: #242444;
+  box-shadow: none;
+}
+
+body.high-contrast thead th {
+  background: #2a3a5e;
+  color: #e0e0e0;
+  border-bottom-color: #7ab8e0;
+}
+
+body.high-contrast tbody td {
+  border-bottom-color: #3a3a5e;
+  color: #e0e0e0;
+}
+
+body.high-contrast tbody tr:nth-child(even) {
+  background: #2a2a4e;
+}
+
+body.high-contrast tbody tr:hover {
+  background: #3a3a6e;
+}
+
+body.high-contrast .stat-card {
+  background: #242444;
+  border-left-color: #7ab8e0;
+  box-shadow: none;
+}
+
+body.high-contrast .stat-card .number {
+  color: #7ab8e0;
+}
+
+body.high-contrast .stat-card .label {
+  color: #b0b0c0;
+}
+
+body.high-contrast .callout {
+  background: #242444;
+  color: #d0d0e0;
+}
+
+body.high-contrast .callout-info {
+  border-left-color: #7ab8e0;
+}
+
+body.high-contrast .coverage-item {
+  background: #242444;
+  border-color: #3a3a5e;
+}
+
+body.high-contrast .coverage-item .cov-bar {
+  background: #3a3a5e;
+}
+
+body.high-contrast .coverage-item .cov-pct {
+  color: #7ab8e0;
+}
+
+body.high-contrast #TOC {
+  background-color: #0d0d1a;
+}
+
+body.high-contrast .toc-toggle {
+  background: #252540;
+  color: #7ab8e0;
+  border-color: #7ab8e0;
+}
+
+body.high-contrast .toc-toggle:hover {
+  background: #7ab8e0;
+  color: #1a1a2e;
+}
+
+body.high-contrast .tocify .tocify-item {
+  color: #b0b0c0;
+}
+
+body.high-contrast .tocify .tocify-item:hover,
+body.high-contrast .tocify .tocify-item.active {
+  color: #7ab8e0;
+  background: #2a2a4e;
+}
+
+body.high-contrast .tocify .tocify-item.active {
+  border-left-color: #7ab8e0;
+}
+
+body.high-contrast .report-footer,
+body.high-contrast .report-footer em {
+  color: #a0a0b0;
+}
+
+body.high-contrast code {
+  background: #2a2a4e;
+  color: #7ab8e0;
+}
+
+body.high-contrast blockquote {
+  border-left-color: #7ab8e0;
+  color: #d0d0e0;
+}
+
+body.high-contrast .figure-caption {
+  color: #a0c4d8;
+}
+
+/* ================================================================
+   Print Styles
+   ================================================================ */
+@media print {
+  #TOC,
+  .toc-toggle,
+  .toc-overlay {
+    display: none !important;
+  }
+
+  .toc-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    float: none !important;
+    margin-left: 0 !important;
+    padding: 0 !important;
+  }
+
+  .tab-content > .tab-pane {
+    display: block !important;
+    opacity: 1 !important;
+  }
+
+  .nav-tabs {
+    display: none !important;
+  }
+
+  .tab-content > .tab-pane::before {
+    content: attr(data-tab-title);
+    display: block;
+    font-weight: 700;
+    font-size: 1.2em;
+    color: #1A6B7C;
+    margin: 20px 0 10px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 4px;
+  }
+
+  body {
+    font-size: 12px;
+    background: #fff;
+    color: #000;
+  }
+
+  table {
+    box-shadow: none;
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+  }
+
+  .stat-card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+
+  .figure-container img {
+    box-shadow: none;
+    max-width: 80%;
+  }
+
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #666;
+  }
+
+  .a11y-btn, .a11y-panel {
+    display: none !important;
+  }
+}
+
+/* ================================================================
+   Responsive
+   ================================================================ */
+@media (max-width: 767px) {
+  #header h1.title {
+    font-size: 1.6em;
+  }
+
+  .stat-cards {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .stat-card {
+    min-width: 100%;
+  }
+
+  table {
+    font-size: 0.82em;
+  }
+
+  thead th,
+  tbody td {
+    padding: 6px 8px;
+  }
+
+  .main-container {
+    padding: 0 15px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- TOC Toggle + Overlay -->
+<button class="toc-toggle" onclick="toggleTOC()" title="Table of contents" aria-label="Toggle table of contents">&#9776;</button>
+<div class="toc-overlay" id="tocOverlay" onclick="toggleTOC()"></div>
+<div id="TOC" class="tocify"></div>
+
+<!-- Accessibility Panel -->
+<button class="a11y-btn" onclick="toggleA11yPanel()" title="Accessibility options" aria-label="Accessibility options">Aa</button>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="Accessibility settings">
+  <label>Text size</label>
+  <div class="size-btns">
+    <button onclick="setFontSize('default')" id="fs-default" class="active">A</button>
+    <button onclick="setFontSize('medium')" id="fs-medium">A+</button>
+    <button onclick="setFontSize('large')" id="fs-large">A++</button>
+  </div>
+  <div class="contrast-toggle">
+    <input type="checkbox" id="contrastToggle" onchange="toggleContrast()">
+    <label for="contrastToggle" style="margin:0; font-weight:500;">High contrast</label>
+  </div>
+</div>
+
+<div class="main-container">
+    <div class="toc-content">
+
+      <!-- Title Block -->
+      
+<div id="header">
+<h1 class="title toc-ignore">Find a Tender Supplier PPON Crosswalk</h1>
+<h3 class="subtitle toc-ignore">A Guide to the File</h3>
+<h4 class="date toc-ignore">December 2026</h4>
+</div>
+<div class="section level1">
+<h1 id="1-overview">1. Overview</h1>
+
+<p>Under the <a href="https://www.legislation.gov.uk/ukpga/2023/54">Procurement Act 2023</a> every supplier named on a <a href="https://www.find-tender.service.gov.uk/">Find a Tender</a> notice is identified by a PPON, the organisation number issued by the central digital platform. No public lookup connects a PPON to the registers that define civil society (the charity regulators, Companies House, the Mutuals Public Register and others), so a PPON on its own does not say whether a supplier is a charity, a community interest company or another civil society organisation.</p>
+<p><code>findatender-supplier-ppon-crosswalk.csv</code> supplies that connection for the civil society organisations in the <a href="https://uk-third-sector-database.github.io/guidance/tcss-find-a-tender-guidance.html">TCSS Find a Tender Records</a>. It is intended for external data providers and analysts who hold Find a Tender data on their own platforms: loaded as a lookup and joined on PPON, it identifies the civil society suppliers among their records and attaches each one's identifier, name and type in the TCSS Organisation Register. It is part of the same release as the awards and supplier files and is built from the supplier file, so the two never disagree.</p>
+<p>The file has 3,044 rows and 15 columns, covering 3,006 civil society organisations and 2,108 distinct PPONs. 928 of the rows are organisations that published no PPON.</p>
+<div class="stat-cards">
+<div class="stat-card"><span class="number">3,044</span><span class="label">Rows</span></div>
+<div class="stat-card"><span class="number">3,006</span><span class="label">Civil Society Organisations</span></div>
+<div class="stat-card"><span class="number">2,108</span><span class="label">Distinct PPONs</span></div>
+<div class="stat-card"><span class="number">928</span><span class="label">Organisations with No PPON</span></div>
+</div>
+<div class="callout callout-info">
+<p><strong>Related guide.</strong> The awards and supplier files, the identification of civil society suppliers and the treatment of contract values are described in the main guide, <a href="https://uk-third-sector-database.github.io/guidance/tcss-find-a-tender-guidance.html">Find a Tender Records: A Guide to the Dataset</a>. This guide covers the crosswalk file only.</p>
+</div>
+</div>
+<div class="section level1">
+<h1 id="2-how-ppons-are-linked">2. How Each PPON Is Linked to an Organisation</h1>
+
+<p>A supplier is civil society only if it matches the TCSS Organisation Register, and the organisations on the register that commissioners would not regard as civil society are not counted as civil society; the main guide describes that identification. The crosswalk then records, for every civil society organisation in the supplier file, each PPON published on that organisation's rows. The file has one row per PPON and organisation pair, and one row with a blank <code>ppon</code> for each civil society organisation that published no PPON, so that it lists every civil society organisation in the release.</p>
+<h3 id="link-basis">The Basis of Each Link</h3>
+<p><code>ppon_link_basis</code> states the evidence that ties the PPON to the organisation. A <code>direct</code> link is the strongest: a buyer published the PPON and a register number together on the same supplier row. The other values rest on the grouping of an organisation's rows or on a name match to the register, and a user who needs the strongest evidence can filter on this column.</p>
+<table>
+<thead><tr><th>ppon_link_basis</th><th>Rows</th><th>Share of rows</th><th>Distinct organisations</th><th>How the PPON is linked to the organisation</th></tr></thead>
+<tbody>
+<tr><td><code>direct</code></td><td style="text-align:right">1,512</td><td style="text-align:right">49.7%</td><td style="text-align:right">1,497</td><td><span>At least one of the organisation's supplier rows carries both the PPON and a registry identifier (a company, charity or other register number)</span></td></tr>
+<tr><td><code>no PPON published</code></td><td style="text-align:right">928</td><td style="text-align:right">30.5%</td><td style="text-align:right">928</td><td><span>The organisation published no PPON on any of its award rows; the row's ppon is blank</span></td></tr>
+<tr><td><code>name match</code></td><td style="text-align:right">536</td><td style="text-align:right">17.6%</td><td style="text-align:right">533</td><td><span>The organisation published no registry identifier; it was matched to the TCSS Organisation Register by name</span></td></tr>
+<tr><td><code>same organisation</code></td><td style="text-align:right">68</td><td style="text-align:right">2.2%</td><td style="text-align:right">67</td><td><span>No single supplier row carries both the PPON and a registry identifier, but the organisation published a registry identifier on other rows</span></td></tr>
+</tbody>
+</table>
+<h3 id="what-is-in-the-file">What Is in the File</h3>
+<ul>
+<li>Civil society organisations only: every row carries one <code>organisation_id</code>, the organisation's main record in the TCSS Organisation Register.</li>
+<li>Every PPON in the standard form (GB-PPON-Pxxx-0000-xxxx) that such an organisation published as a winning supplier.</li>
+<li>The registry identifiers the organisation published on its notices (<code>registered_numbers</code>), as entered by buyers and not checked against the registers.</li>
+<li>The other register records that the TCSS Organisation Register links to the organisation (<code>linked_register_ids</code>), for example a Scottish charity, Companies House or Care Quality Commission record. These come from the register's own matching and are distinct from <code>registered_numbers</code>.</li>
+<li>Every spelling of the organisation's name on its award rows (<code>names_on_find_a_tender</code>), most frequent first; <code>name_on_find_a_tender</code> gives the single most frequent name.</li>
+<li>For each row, the number of awards, the number on which the supplier declared itself a VCSE or declared that it is not one, and the total award value.</li>
+</ul>
+<h3 id="what-is-not-in-the-file">What Is Not in the File</h3>
+<ul>
+<li>Suppliers that are not civil society organisations, and suppliers that could not be classified. The absence of a PPON from the file therefore means only that no civil society organisation published it on an award in this release.</li>
+<li>Organisations on the register that commissioners would not regard as civil society (for example Network Rail); these are not civil society in any of the three files, and their rows in the supplier file carry <code>cso_status</code> non-CSO.</li>
+<li>PPONs not in the standard form, and identifiers that buyers entered as placeholders.</li>
+<li>Registry identifiers that the project team ruled to be buyer keying errors; these are left out of <code>registered_numbers</code>.</li>
+<li>PPONs of organisations that have not won an award in the release: the file is built from award notices, not from the platform's supplier register.</li>
+</ul>
+<h3 id="one-to-many-links">PPONs and Organisations Are Not Always One to One</h3>
+<p>36 organisations appear with more than one PPON, each on its own row. 8 PPONs appear on more than one row because notices attach them to more than one organisation, so a join on <code>ppon</code> can return more than one organisation for those PPONs. Counts of organisations should be made on <code>organisation_id</code>, not on rows.</p>
+
+</div>
+<div class="section level1">
+<h1 id="3-fields">3. Fields</h1>
+
+<p>Coverage is the share of rows on which the field is filled. <code>ppon</code> is blank on the rows of organisations that published no PPON, and <code>organisation_subtype</code> is given only where <code>organisation_type</code> is Other.</p>
+<h3 id="rq4-fts-ppon-crosswalk-release-csv-supplier-ppon-crosswalk">Supplier PPON crosswalk</h3>
+<table>
+<thead><tr><th>Field</th><th>Description</th><th>Type</th><th>Coverage</th></tr></thead>
+<tbody>
+<tr><td><code>ppon</code></td><td>The supplier's PPON (Procurement Act organisation number) in the standard form GB-PPON-Pxxx-0000-xxxx, as published on Find a Tender notices</td><td>Text</td><td>69.5%</td></tr>
+<tr><td><code>organisation_id</code></td><td>The organisation's main record in the TCSS Organisation Register; a charitable company appears under its charity number. One value per row</td><td>Text</td><td>100%</td></tr>
+<tr><td><code>registered_name</code></td><td>The organisation's main name in the TCSS Organisation Register</td><td>Text</td><td>100%</td></tr>
+<tr><td><code>other_registered_names</code></td><td>Other names held for the organisation in the register's source registers (Care Quality Commission and Care Inspectorate Scotland names excluded), joined with ' | '; blank if none</td><td>Text</td><td>57.3%</td></tr>
+<tr><td><code>organisation_type</code></td><td>The organisation's civil society type in the register</td><td>Text</td><td>100%</td></tr>
+<tr><td><code>organisation_subtype</code></td><td>The register subtype, given only where organisation_type is Other; blank otherwise</td><td>Text</td><td>15.7%</td></tr>
+<tr><td><code>registered_numbers</code></td><td>Every registry identifier other than a PPON (company, charity and other numbers) the organisation published on any of its rows, sorted and ';'-joined in SCHEME-ID form, as published by buyers; not checked against the registers</td><td>Text</td><td>62.2%</td></tr>
+<tr><td><code>names_on_find_a_tender</code></td><td>Every distinct spelling of the organisation's name on its award-supplier rows (leading and trailing spaces removed; otherwise as published), most frequent first and then alphabetical, joined with ' | '. The same value on every row of the organisation</td><td>Text</td><td>100%</td></tr>
+<tr><td><code>linked_register_ids</code></td><td>Every other register record that the TCSS Organisation Register links to the organisation (for example a Scottish charity, Companies House or Care Quality Commission record), sorted and ';'-joined; blank if none. These come from the register's own matching, unlike registered_numbers, which are as buyers published them on notices</td><td>Text</td><td>66.6%</td></tr>
+<tr><td><code>ppon_link_basis</code></td><td>How the PPON is tied to the organisation: 'direct' (at least one supplier row carries both the PPON and a registry identifier); 'same organisation' (no row carries both, but the organisation published a registry identifier on other rows); 'name match' (no registry identifier published; the organisation was matched to the register by name); 'no PPON published' (the organisation published no PPON on any of its award rows)</td><td>Text</td><td>100%</td></tr>
+<tr><td><code>name_on_find_a_tender</code></td><td>The name most often published with the PPON by this organisation (ties: first alphabetically); for rows with no PPON, the name most often published by the organisation</td><td>Text</td><td>100%</td></tr>
+<tr><td><code>n_awards</code></td><td>Number of the organisation's award-supplier rows that carry the PPON; for rows with no PPON, all of the organisation's award-supplier rows</td><td>Numeric</td><td>100%</td></tr>
+<tr><td><code>n_awards_declared_vcse</code></td><td>Number of distinct awards on those rows where the supplier declared itself a VCSE</td><td>Numeric</td><td>100%</td></tr>
+<tr><td><code>n_awards_declared_not_vcse</code></td><td>Number of distinct awards on those rows where the supplier declared it is not a VCSE</td><td>Numeric</td><td>100%</td></tr>
+<tr><td><code>total_award_value_gbp</code></td><td>Sum of <code>value_share_gbp</code> over the same award-supplier rows as <code>n_awards</code>; blank where none of those rows has a summable value (for example, framework agreements and call-offs that show a ceiling sign)</td><td>Numeric</td><td>80.6%</td></tr>
+</tbody>
+</table>
+
+</div>
+<div class="section level1">
+<h1 id="4-joining-the-file">4. Joining the File to the Awards and Supplier Files</h1>
+
+<h3 id="join-to-supplier-file">To the Supplier File</h3>
+<p>The crosswalk's <code>organisation_id</code> equals <code>spine_uid</code> in <code>findatender-award-suppliers.csv</code>. Joining on these two columns returns every award-supplier row of the organisation, whichever identifier the buyer published on the row.</p>
+<p>The crosswalk's <code>ppon</code> can also be matched to the identifiers published on a supplier row. In the supplier file a PPON appears either as the primary identifier, where <code>identifier_scheme</code> is GB-PPON and <code>identifier_id</code> holds the remainder (the crosswalk's <code>ppon</code> is the two joined with a hyphen), or among the ';'-joined scheme:id pairs of <code>additional_identifiers</code>. This is the route that <code>n_awards</code> and <code>total_award_value_gbp</code> follow on a row with a PPON: they count only the organisation's rows that carry that PPON, so they can be smaller than the totals obtained by joining on <code>organisation_id</code>.</p>
+<h3 id="join-to-awards-file">To the Awards File</h3>
+<p>The awards file is at award grain and is reached through the supplier file: join the crosswalk to the supplier file as above, then join the result to <code>findatender-awards.csv</code> on <code>ocid</code> and <code>award_id</code>. The awards file also lists each award's civil society winners in <code>winner_spine_uids</code>, ';'-joined, which holds the same identifiers as <code>organisation_id</code>.</p>
+<h3 id="join-to-your-own-data">To Your Own Find a Tender Data</h3>
+<p>A data provider holding its own copy of Find a Tender notices joins the supplier's PPON in that copy to the crosswalk's <code>ppon</code>, after removing the crosswalk rows on which <code>ppon</code> is blank. A matched supplier is a civil society organisation, and <code>organisation_id</code>, <code>registered_name</code> and <code>organisation_type</code> describe it. Suppliers named on a notice with a company or charity number but no PPON can be matched to the identifiers in <code>registered_numbers</code>.</p>
+<h3 id="example-join">Example: The Awards of Each Civil Society Organisation</h3>
+<pre><code>import pandas as pd
+
+xw = pd.read_csv("findatender-supplier-ppon-crosswalk.csv", dtype=str)
+sup = pd.read_csv("findatender-award-suppliers.csv", dtype=str, low_memory=False)
+aw = pd.read_csv("findatender-awards.csv", dtype=str, low_memory=False)
+
+# One row per organisation, then every award-supplier row of that organisation
+orgs = xw.drop_duplicates("organisation_id")[["organisation_id", "registered_name", "organisation_type"]]
+rows = sup.merge(orgs, left_on="spine_uid", right_on="organisation_id", how="inner")
+
+# The buyer, date and route of each award
+rows = rows.merge(aw[["ocid", "award_id", "buyer_name", "award_date", "procurement_method_details"]],
+                  on=["ocid", "award_id"], how="left")
+
+# For totals by organisation, sum each winner's share of the award value
+rows["value_share_gbp"] = pd.to_numeric(rows["value_share_gbp"])
+print(rows.groupby(["organisation_id", "registered_name"])["value_share_gbp"].sum()
+          .sort_values(ascending=False).head(10))</code></pre>
+<div class="callout callout-tip">
+<p><strong>Tip:</strong> For totals by supplier, sum <code>value_share_gbp</code> in the supplier file. It is an equal split of the award's value wherever an award has more than one winner, because Find a Tender does not publish each winner's amount.</p>
+</div>
+</div>
+<div class="section level1">
+<h1 id="5-example-analysis">5. Example Analysis: Labels versus Reality</h1>
+
+<p>The release includes an example analysis written in R, <code>findatender-labels-versus-reality.R</code>. It sets the voluntary-sector labels published on Find a Tender notices beside the organisations that the registers confirm as civil society, using the crosswalk together with <code>findatender-award-suppliers.csv</code> and <code>findatender-awards.csv</code>. It is offered as a worked example of the file in use and as a starting point for a user's own analysis.</p>
+<table>
+<thead><tr><th>File</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>findatender-labels-versus-reality.R</code></td><td>The analysis. It reads the three CSV files and writes its tables and figures to an output folder.</td></tr>
+<tr><td><code>contract-sector-rules.R</code></td><td>Helper file: the rules that assign each contract to a service sector (for example Health &amp; Social Care, Employability or Homelessness) from its title, description and CPV code.</td></tr>
+<tr><td><code>gradel-theme.R</code></td><td>Helper file: the chart theme and colour palettes used for the figures.</td></tr>
+</tbody>
+</table>
+<h3 id="how-to-run-the-example">How to Run It</h3>
+<p>Keep the three R files in one folder and run the analysis from that folder with R:</p>
+<pre><code>Rscript findatender-labels-versus-reality.R [DATA_DIR] [OUT_DIR]</code></pre>
+<p><code>DATA_DIR</code> is the folder that holds the release CSV files and <code>OUT_DIR</code> is the folder to which the results are written. Both are optional. Without them the script reads the CSV files from the current folder (<code>.</code>) and writes to <code>labels-versus-reality-outputs</code>.</p>
+
+</div>
+<div class="section level1">
+<h1 id="6-citation-and-licence">6. Citation &amp; Licence</h1>
+
+<div class="callout callout-info">
+<p><strong>Licence:</strong> This dataset is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License (CC BY 4.0)</a>. You are free to share, adapt, and build upon this data for any purpose, provided you give appropriate credit. The underlying notices are published by HM Government on Find a Tender under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
+</div>
+<h3 id="suggested-citation">Suggested Citation</h3>
+<div class="callout callout-tip">
+<p>McDonnell, D. et al. (2026). <em>TCSS Find a Tender Records</em>. UK Third and Civil Society Sector Database. Available at: <a href="https://uk-third-sector-database.github.io/data/">https://uk-third-sector-database.github.io/data/</a>. Licensed under CC BY 4.0.</p>
+</div>
+<p>If you would like to learn more about this dataset and how it can be applied to your project or research programme, please contact <a href="mailto:research@brawdata.com">research@brawdata.com</a>.</p>
+
+</div>
+
+<div class="report-footer">
+<hr />
+<p><em>Document generated: December 2026. Figures computed from the release files of the 2026-11-08 bulk vintage by <code>rq4-fts-04-release-bundle.py</code>.</em></p>
+<p><em>UK Third and Civil Society Sector Database &mdash; <a href="https://uk-third-sector-database.github.io/" target="_blank">uk-third-sector-database.github.io</a></em></p>
+</div>
+</div><!-- /.toc-content -->
+</div><!-- /.main-container -->
+
+<!-- jQuery -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<!-- jQuery UI -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js"></script>
+<!-- Bootstrap 3 JS -->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+<!-- tocify -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.tocify/1.9.0/javascripts/jquery.tocify.min.js"></script>
+
+<script>
+(function () {
+  "use strict";
+
+  // ----------------------------------------------------------------
+  // buildTabsets: convert div.section.tabset elements into Bootstrap
+  // 3 nav-tabs.
+  // ----------------------------------------------------------------
+  function buildTabsets() {
+    var tabsetId = 0;
+
+    $("div.section.tabset").each(function () {
+      var $container = $(this);
+
+      var parentLevel = 0;
+      for (var lvl = 1; lvl <= 6; lvl++) {
+        if ($container.hasClass("level" + lvl)) {
+          parentLevel = lvl;
+          break;
+        }
+      }
+      if (parentLevel === 0) {
+        var $heading = $container.children("h1, h2, h3, h4, h5, h6").first();
+        if ($heading.length) {
+          parentLevel = parseInt($heading.prop("tagName").replace("H", ""), 10);
+        }
+      }
+      if (parentLevel === 0) {
+        parentLevel = 1;
+      }
+
+      var childLevel = parentLevel + 1;
+      var childSelector = "div.section.level" + childLevel;
+
+      var $children = $container.children(childSelector);
+
+      if ($children.length === 0) {
+        $children = $();
+        var $next = $container.next();
+        while ($next.length && $next.is(childSelector)) {
+          $children = $children.add($next);
+          $next = $next.next();
+        }
+      }
+
+      if ($children.length === 0) {
+        return;
+      }
+
+      tabsetId++;
+      var baseId = "tabset-" + tabsetId;
+
+      var $ul = $('<ul class="nav nav-tabs" role="tablist"></ul>');
+      var $tabContent = $('<div class="tab-content"></div>');
+
+      $children.each(function (idx) {
+        var $section = $(this);
+        var $heading = $section.children("h" + childLevel).first();
+        var tabTitle = $heading.length ? $heading.text() : "Tab " + (idx + 1);
+        var paneId = baseId + "-" + (idx + 1);
+        var isActive = idx === 0;
+
+        var $li = $(
+          '<li role="presentation"' +
+            (isActive ? ' class="active"' : "") +
+            ">" +
+            '<a href="#' + paneId + '" role="tab" data-toggle="tab">' +
+            tabTitle +
+            "</a>" +
+            "</li>"
+        );
+        $ul.append($li);
+
+        $heading.remove();
+
+        $section
+          .addClass("tab-pane" + (isActive ? " active" : ""))
+          .attr("id", paneId)
+          .attr("role", "tabpanel")
+          .attr("data-tab-title", tabTitle);
+
+        $tabContent.append($section);
+      });
+
+      $container.append($ul);
+      $container.append($tabContent);
+    });
+  }
+
+  // ----------------------------------------------------------------
+  // Initialise on DOM ready
+  // ----------------------------------------------------------------
+  $(document).ready(function () {
+    buildTabsets();
+
+    if ($.fn.tocify && $("#TOC").length) {
+      $("#TOC").tocify({
+        selectors: "h1:not(.toc-ignore), h2:not(.toc-ignore), h3:not(.toc-ignore)",
+        theme: "none",
+        smoothScroll: true,
+        smoothScrollSpeed: 300,
+        highlightOnScroll: true,
+        highlightOffset: 80,
+        scrollTo: 60,
+        hashGenerator: "pretty",
+        ignoreSelector: ".toc-ignore",
+        showAndHide: true,
+        showAndHideOnScroll: true,
+        extendPage: false
+      });
+    }
+  });
+})();
+
+// ----------------------------------------------------------------
+// TOC toggle
+// ----------------------------------------------------------------
+function toggleTOC() {
+  var toc = document.getElementById("TOC");
+  var overlay = document.getElementById("tocOverlay");
+  var btn = document.querySelector(".toc-toggle");
+  if (toc) {
+    toc.classList.toggle("open");
+    overlay.classList.toggle("open");
+    btn.classList.toggle("shifted");
+  }
+}
+
+// ----------------------------------------------------------------
+// Accessibility functions
+// ----------------------------------------------------------------
+function toggleA11yPanel() {
+  document.getElementById("a11yPanel").classList.toggle("open");
+}
+
+function setFontSize(size) {
+  document.body.classList.remove("font-medium", "font-large");
+  document.querySelectorAll(".size-btns button").forEach(function(b) { b.classList.remove("active"); });
+  if (size === "medium") { document.body.classList.add("font-medium"); document.getElementById("fs-medium").classList.add("active"); }
+  else if (size === "large") { document.body.classList.add("font-large"); document.getElementById("fs-large").classList.add("active"); }
+  else { document.getElementById("fs-default").classList.add("active"); }
+  localStorage.setItem("a11y-font-size", size);
+}
+
+function toggleContrast() {
+  var on = document.getElementById("contrastToggle").checked;
+  document.body.classList.toggle("high-contrast", on);
+  localStorage.setItem("a11y-high-contrast", on ? "true" : "false");
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  var savedSize = localStorage.getItem("a11y-font-size");
+  if (savedSize && savedSize !== "default") setFontSize(savedSize);
+  var savedContrast = localStorage.getItem("a11y-high-contrast");
+  if (savedContrast === "true") { document.getElementById("contrastToggle").checked = true; document.body.classList.add("high-contrast"); }
+});
+</script>
+
+</body>
+</html>
