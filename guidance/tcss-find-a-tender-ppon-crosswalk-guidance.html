@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Find a Tender Supplier PPON Crosswalk — Guide</title>
+<title>TCSS Find a Tender PPON Crosswalk</title>
 
 <!-- Google Fonts: Lora + Inter -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -883,21 +883,29 @@ body.high-contrast .figure-caption {
       <!-- Title Block -->
       
 <div id="header">
-<h1 class="title toc-ignore">Find a Tender Supplier PPON Crosswalk</h1>
-<h3 class="subtitle toc-ignore">A Guide to the File</h3>
-<h4 class="date toc-ignore">December 2026</h4>
+<h1 class="title toc-ignore">TCSS Find a Tender PPON Crosswalk</h1>
+<h3 class="subtitle toc-ignore">A Guide to the File — Version 1.4 (December 2026)</h3>
 </div>
 <div class="section level1">
 <h1 id="1-overview">1. Overview</h1>
 
-<p>Under the <a href="https://www.legislation.gov.uk/ukpga/2023/54">Procurement Act 2023</a> every supplier named on a <a href="https://www.find-tender.service.gov.uk/">Find a Tender</a> notice is identified by a PPON, the organisation number issued by the central digital platform. No public lookup connects a PPON to the registers that define civil society (the charity regulators, Companies House, the Mutuals Public Register and others), so a PPON on its own does not say whether a supplier is a charity, a community interest company or another civil society organisation.</p>
-<p><code>findatender-supplier-ppon-crosswalk.csv</code> supplies that connection for the civil society organisations in the <a href="https://uk-third-sector-database.github.io/guidance/tcss-find-a-tender-guidance.html">TCSS Find a Tender Records</a>. It is intended for external data providers and analysts who hold Find a Tender data on their own platforms: loaded as a lookup and joined on PPON, it identifies the civil society suppliers among their records and attaches each one's identifier, name and type in the TCSS Organisation Register. It is part of the same release as the awards and supplier files and is built from the supplier file, so the two never disagree.</p>
-<p>The file has 3,044 rows and 15 columns, covering 3,006 civil society organisations and 2,108 distinct PPONs. 928 of the rows are organisations that published no PPON.</p>
+<p>Under the <a href="https://www.legislation.gov.uk/ukpga/2023/54">Procurement Act 2023</a> every supplier named on a <a href="https://www.find-tender.service.gov.uk/">Find a Tender</a> notice is identified by a PPON (Public Procurement Organisation Number), the organisation number issued by the government's Central Digital Platform. No public lookup connects a PPON to the registers that define civil society (the charity regulators, Companies House, the Mutuals Public Register and others), so a PPON on its own does not say whether a supplier is a charity, a community interest company or another civil society organisation.</p>
+<p><code>findatender-supplier-ppon-crosswalk.csv</code> supplies that connection for the civil society organisations in the <a href="https://uk-third-sector-database.github.io/guidance/tcss-find-a-tender-guidance.html">TCSS Find a Tender Records</a>. It is intended for external data providers and analysts who hold Find a Tender data on their own platforms: loaded as a lookup and joined on PPON, it identifies the civil society suppliers among their records and attaches each one's identifier, name and type in the TCSS Organisation Register (version 1.4, December 2026). It is released as its own download alongside the Find a Tender Records, and is built from the Records' supplier file, so the two never disagree.</p>
+<p>The file has 3,044 rows and 15 columns, covering 3,006 civil society organisations and 2,108 distinct PPONs. 927 organisations published no PPON on any award; each has one row with a blank <code>ppon</code>.</p>
+<p>The voluntary-sector label on Find a Tender notices, which each supplier declares for itself, is a poor guide to which suppliers are civil society. Of the 54,767 contracts awarded between 24 February 2025 and 5 November 2026 on which the winner's declaration is recorded, 2,587 worth £1.39 billion were won by civil society organisations that did not declare themselves a VCSE, so would be counted as spending outside civil society, and 872 worth £654 million went to suppliers that declared themselves a VCSE but are not civil society on the TCSS Organisation Register. The crosswalk corrects both in any copy of the Find a Tender data. (Values count contracts with a single winner.)</p>
 <div class="stat-cards">
 <div class="stat-card"><span class="number">3,044</span><span class="label">Rows</span></div>
 <div class="stat-card"><span class="number">3,006</span><span class="label">Civil Society Organisations</span></div>
 <div class="stat-card"><span class="number">2,108</span><span class="label">Distinct PPONs</span></div>
-<div class="stat-card"><span class="number">928</span><span class="label">Organisations with No PPON</span></div>
+<div class="stat-card"><span class="number">927</span><span class="label">Organisations with No PPON</span></div>
+</div>
+<div class="callout callout-tip">
+<p><strong>Quick start for data providers</strong></p>
+<ol>
+<li>Download the crosswalk and load <code>findatender-supplier-ppon-crosswalk.csv</code> as a lookup table, leaving out the rows on which <code>ppon</code> is blank.</li>
+<li>Join it to the suppliers in your own Find a Tender data on the supplier's PPON (GB-PPON-Pxxx-0000-xxxx).</li>
+<li>Every supplier that matches is a civil society organisation: <code>organisation_id</code>, <code>registered_name</code> and <code>organisation_type</code> describe it. Suppliers named with a company or charity number but no PPON can be matched on <code>registered_numbers</code> (Section 4).</li>
+</ol>
 </div>
 <div class="callout callout-info">
 <p><strong>Related guide.</strong> The awards and supplier files, the identification of civil society suppliers and the treatment of contract values are described in the main guide, <a href="https://uk-third-sector-database.github.io/guidance/tcss-find-a-tender-guidance.html">Find a Tender Records: A Guide to the Dataset</a>. This guide covers the crosswalk file only.</p>
@@ -906,14 +914,14 @@ body.high-contrast .figure-caption {
 <div class="section level1">
 <h1 id="2-how-ppons-are-linked">2. How Each PPON Is Linked to an Organisation</h1>
 
-<p>A supplier is civil society only if it matches the TCSS Organisation Register, and the organisations on the register that commissioners would not regard as civil society are not counted as civil society; the main guide describes that identification. The crosswalk then records, for every civil society organisation in the supplier file, each PPON published on that organisation's rows. The file has one row per PPON and organisation pair, and one row with a blank <code>ppon</code> for each civil society organisation that published no PPON, so that it lists every civil society organisation in the release.</p>
+<p>A supplier counts as civil society only if it matches a record in the TCSS Organisation Register. A small number of organisations on the register that commissioners would not regard as civil society, such as Network Rail, are excluded; the main guide describes how suppliers are identified. The crosswalk then records, for every civil society organisation in the supplier file, each PPON published on that organisation's rows. The file has one row per PPON and organisation pair, and one row with a blank <code>ppon</code> for each civil society organisation that published no PPON in the standard form on any award, so that it lists every civil society organisation in the release. 1 organisation also has a blank-<code>ppon</code> row for awards whose PPON was ruled a buyer keying error.</p>
 <h3 id="link-basis">The Basis of Each Link</h3>
 <p><code>ppon_link_basis</code> states the evidence that ties the PPON to the organisation. A <code>direct</code> link is the strongest: a buyer published the PPON and a register number together on the same supplier row. The other values rest on the grouping of an organisation's rows or on a name match to the register, and a user who needs the strongest evidence can filter on this column.</p>
 <table>
 <thead><tr><th>ppon_link_basis</th><th>Rows</th><th>Share of rows</th><th>Distinct organisations</th><th>How the PPON is linked to the organisation</th></tr></thead>
 <tbody>
 <tr><td><code>direct</code></td><td style="text-align:right">1,512</td><td style="text-align:right">49.7%</td><td style="text-align:right">1,497</td><td><span>At least one of the organisation's supplier rows carries both the PPON and a registry identifier (a company, charity or other register number)</span></td></tr>
-<tr><td><code>no PPON published</code></td><td style="text-align:right">928</td><td style="text-align:right">30.5%</td><td style="text-align:right">928</td><td><span>The organisation published no PPON on any of its award rows; the row's ppon is blank</span></td></tr>
+<tr><td><code>no PPON published</code></td><td style="text-align:right">928</td><td style="text-align:right">30.5%</td><td style="text-align:right">928</td><td><span>The organisation published no PPON in the standard form on any award, or the row covers awards whose PPON was ruled a buyer keying error; ppon is blank</span></td></tr>
 <tr><td><code>name match</code></td><td style="text-align:right">536</td><td style="text-align:right">17.6%</td><td style="text-align:right">533</td><td><span>The organisation published no registry identifier; it was matched to the TCSS Organisation Register by name</span></td></tr>
 <tr><td><code>same organisation</code></td><td style="text-align:right">68</td><td style="text-align:right">2.2%</td><td style="text-align:right">67</td><td><span>No single supplier row carries both the PPON and a registry identifier, but the organisation published a registry identifier on other rows</span></td></tr>
 </tbody>
@@ -942,12 +950,12 @@ body.high-contrast .figure-caption {
 <div class="section level1">
 <h1 id="3-fields">3. Fields</h1>
 
-<p>Coverage is the share of rows on which the field is filled. <code>ppon</code> is blank on the rows of organisations that published no PPON, and <code>organisation_subtype</code> is given only where <code>organisation_type</code> is Other.</p>
+<p>Coverage is the share of rows on which the field is filled. <code>ppon</code> is blank on the rows described under 'no PPON published', and <code>organisation_subtype</code> is given only where <code>organisation_type</code> is Other.</p>
 <h3 id="rq4-fts-ppon-crosswalk-release-csv-supplier-ppon-crosswalk">Supplier PPON crosswalk</h3>
 <table>
 <thead><tr><th>Field</th><th>Description</th><th>Type</th><th>Coverage</th></tr></thead>
 <tbody>
-<tr><td><code>ppon</code></td><td>The supplier's PPON (Procurement Act organisation number) in the standard form GB-PPON-Pxxx-0000-xxxx, as published on Find a Tender notices</td><td>Text</td><td>69.5%</td></tr>
+<tr><td><code>ppon</code></td><td>The supplier's PPON (Public Procurement Organisation Number) in the standard form GB-PPON-Pxxx-0000-xxxx, as published on Find a Tender notices</td><td>Text</td><td>69.5%</td></tr>
 <tr><td><code>organisation_id</code></td><td>The organisation's main record in the TCSS Organisation Register; a charitable company appears under its charity number. One value per row</td><td>Text</td><td>100%</td></tr>
 <tr><td><code>registered_name</code></td><td>The organisation's main name in the TCSS Organisation Register</td><td>Text</td><td>100%</td></tr>
 <tr><td><code>other_registered_names</code></td><td>Other names held for the organisation in the register's source registers (Care Quality Commission and Care Inspectorate Scotland names excluded), joined with ' | '; blank if none</td><td>Text</td><td>57.3%</td></tr>
@@ -956,12 +964,12 @@ body.high-contrast .figure-caption {
 <tr><td><code>registered_numbers</code></td><td>Every registry identifier other than a PPON (company, charity and other numbers) the organisation published on any of its rows, sorted and ';'-joined in SCHEME-ID form, as published by buyers; not checked against the registers</td><td>Text</td><td>62.2%</td></tr>
 <tr><td><code>names_on_find_a_tender</code></td><td>Every distinct spelling of the organisation's name on its award-supplier rows (leading and trailing spaces removed; otherwise as published), most frequent first and then alphabetical, joined with ' | '. The same value on every row of the organisation</td><td>Text</td><td>100%</td></tr>
 <tr><td><code>linked_register_ids</code></td><td>Every other register record that the TCSS Organisation Register links to the organisation (for example a Scottish charity, Companies House or Care Quality Commission record), sorted and ';'-joined; blank if none. These come from the register's own matching, unlike registered_numbers, which are as buyers published them on notices</td><td>Text</td><td>66.6%</td></tr>
-<tr><td><code>ppon_link_basis</code></td><td>How the PPON is tied to the organisation: 'direct' (at least one supplier row carries both the PPON and a registry identifier); 'same organisation' (no row carries both, but the organisation published a registry identifier on other rows); 'name match' (no registry identifier published; the organisation was matched to the register by name); 'no PPON published' (the organisation published no PPON on any of its award rows)</td><td>Text</td><td>100%</td></tr>
-<tr><td><code>name_on_find_a_tender</code></td><td>The name most often published with the PPON by this organisation (ties: first alphabetically); for rows with no PPON, the name most often published by the organisation</td><td>Text</td><td>100%</td></tr>
-<tr><td><code>n_awards</code></td><td>Number of the organisation's award-supplier rows that carry the PPON; for rows with no PPON, all of the organisation's award-supplier rows</td><td>Numeric</td><td>100%</td></tr>
-<tr><td><code>n_awards_declared_vcse</code></td><td>Number of distinct awards on those rows where the supplier declared itself a VCSE</td><td>Numeric</td><td>100%</td></tr>
-<tr><td><code>n_awards_declared_not_vcse</code></td><td>Number of distinct awards on those rows where the supplier declared it is not a VCSE</td><td>Numeric</td><td>100%</td></tr>
-<tr><td><code>total_award_value_gbp</code></td><td>Sum of <code>value_share_gbp</code> over the same award-supplier rows as <code>n_awards</code>; blank where none of those rows has a summable value (for example, framework agreements and call-offs that show a ceiling sign)</td><td>Numeric</td><td>80.6%</td></tr>
+<tr><td><code>ppon_link_basis</code></td><td>How the PPON is tied to the organisation: 'direct' (at least one supplier row carries both the PPON and a registry identifier); 'same organisation' (no row carries both, but the organisation published a registry identifier on other rows); 'name match' (no registry identifier published; the organisation was matched to the register by name); 'no PPON published' (the organisation published no PPON in the standard form on any award, or the row covers awards whose PPON was ruled a buyer keying error; ppon is blank)</td><td>Text</td><td>100%</td></tr>
+<tr><td><code>name_on_find_a_tender</code></td><td>The name most often published with the PPON by this organisation (ties: first alphabetically); for a row with a blank ppon, the name most often published on the rows that n_awards counts</td><td>Text</td><td>100%</td></tr>
+<tr><td><code>n_awards</code></td><td>Number of the organisation's award-supplier rows that carry the PPON. For a row with a blank ppon: all of the organisation's award-supplier rows, or, where the organisation also has a row with a PPON, only those whose PPON was ruled a buyer keying error</td><td>Numeric</td><td>100%</td></tr>
+<tr><td><code>n_awards_declared_vcse</code></td><td>Number of distinct awards on the rows that n_awards counts where the supplier declared itself a VCSE</td><td>Numeric</td><td>100%</td></tr>
+<tr><td><code>n_awards_declared_not_vcse</code></td><td>Number of distinct awards on the rows that n_awards counts where the supplier declared it is not a VCSE</td><td>Numeric</td><td>100%</td></tr>
+<tr><td><code>total_award_value_gbp</code></td><td>Sum of <code>value_share_gbp</code> over the rows that <code>n_awards</code> counts; blank where none of those rows has a summable value (for example, framework agreements and call-offs that show a ceiling sign)</td><td>Numeric</td><td>80.6%</td></tr>
 </tbody>
 </table>
 
@@ -1002,7 +1010,7 @@ print(rows.groupby(["organisation_id", "registered_name"])["value_share_gbp"].su
 <div class="section level1">
 <h1 id="5-example-analysis">5. Example Analysis: Labels versus Reality</h1>
 
-<p>The release includes an example analysis written in R, <code>findatender-labels-versus-reality.R</code>. It sets the voluntary-sector labels published on Find a Tender notices beside the organisations that the registers confirm as civil society, using the crosswalk together with <code>findatender-award-suppliers.csv</code> and <code>findatender-awards.csv</code>. It is offered as a worked example of the file in use and as a starting point for a user's own analysis.</p>
+<p>The release includes an example analysis written in R, <code>findatender-labels-versus-reality.R</code>. The R files are in the Find a Tender Records download; place the crosswalk CSV in the same folder as the Records' awards and supplier files before running it. It sets the voluntary-sector labels published on Find a Tender notices beside the organisations that the registers confirm as civil society, using the crosswalk together with <code>findatender-award-suppliers.csv</code> and <code>findatender-awards.csv</code>. It is offered as a worked example of the file in use and as a starting point for a user's own analysis.</p>
 <table>
 <thead><tr><th>File</th><th>Purpose</th></tr></thead>
 <tbody>
@@ -1033,7 +1041,7 @@ print(rows.groupby(["organisation_id", "registered_name"])["value_share_gbp"].su
 
 <div class="report-footer">
 <hr />
-<p><em>Document generated: December 2026. Figures computed from the release files of the 2026-11-08 bulk vintage by <code>rq4-fts-04-release-bundle.py</code>.</em></p>
+<p><em>Document generated: December 2026. Figures computed from the release files of the 2026-11-08 bulk vintage.</em></p>
 <p><em>UK Third and Civil Society Sector Database &mdash; <a href="https://uk-third-sector-database.github.io/" target="_blank">uk-third-sector-database.github.io</a></em></p>
 </div>
 </div><!-- /.toc-content -->
